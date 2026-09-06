@@ -1,0 +1,23 @@
+import ReactDOM from "react-dom/client";
+import { defineContentScript } from "wxt/utils/define-content-script";
+import '@/assets/index.css';
+
+export default defineContentScript({
+  matches: ["https://gall.dcinside.com/*", "https://arca.live/b/*"],
+  cssInjectionMode: 'ui',
+  async main(ctx) {
+    const ui = await createShadowRootUi(ctx, {
+      name: 'mangho-note',
+      position: 'inline',
+      onMount: (container) => {
+        const root = ReactDOM.createRoot(container);
+        root.render(<MemoModal />);
+        return root;
+      },
+      onRemove: (root) => root?.unmount(),
+    });
+
+    ui.mount();
+    initUserDataList();
+  },
+});

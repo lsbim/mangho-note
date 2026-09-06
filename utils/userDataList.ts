@@ -1,3 +1,4 @@
+import { requestOpenMemoModal } from '@/components/MemoModal';
 
 // 유저 아이디 클릭 시 나오는 메뉴 목록
 export function initUserDataList() {
@@ -14,7 +15,6 @@ export function initUserDataList() {
         li.classList.add('bg_grey', 'mangho-note');
 
         const a = document.createElement('a');
-        a.href = '#';
         a.textContent = '망호 메모';
 
         const icon = document.createElement('em');
@@ -24,7 +24,7 @@ export function initUserDataList() {
         a.append(icon);
 
         li.addEventListener('click', () => {
-            // 팝오버 넣을곳
+            requestOpenMemoModal();
         });
 
         menu.appendChild(li);
@@ -35,4 +35,7 @@ export function initUserDataList() {
         subtree: true,
     });
 
+    return () => {
+        observer.disconnect();
+    };
 }
