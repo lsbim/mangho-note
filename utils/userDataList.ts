@@ -11,6 +11,7 @@ export function initUserDataList() {
         if (!menu) return;
         if (menu.querySelector('.mangho-note')) return;
 
+        // 망호 메모 버튼 추가
         const li = document.createElement('li');
         li.classList.add('bg_grey', 'mangho-note');
 
@@ -23,8 +24,16 @@ export function initUserDataList() {
         li.append(a);
         a.append(icon);
 
+        // 유저 정보 준비
+        const userATag = menu.querySelector<HTMLAnchorElement>('.nick a')
+        const hasId = userATag ? true : false;
+        const userIdentity = userATag && hasId
+            ? userATag?.href.split('/').pop()
+            : menu.querySelector('.nick .font_grey')?.textContent
+
+
         li.addEventListener('click', () => {
-            requestOpenMemoModal();
+            requestOpenMemoModal(userIdentity);
         });
 
         menu.appendChild(li);
