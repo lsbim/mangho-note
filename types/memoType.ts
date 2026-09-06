@@ -1,0 +1,1 @@
+export type MemoStatus = "good" | "normal" | "bad";

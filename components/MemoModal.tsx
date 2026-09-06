@@ -1,4 +1,5 @@
 // components/MemoModal.tsx
+import type { MemoStatus } from '@/types/memoType';
 import { useEffect, useState } from 'react';
 
 let triggerOpen: ((identity: string | undefined) => void) | null = null;
@@ -12,6 +13,7 @@ const MemoModal = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [identity, setIdentity] = useState<string>('');
     const [memoInput, setMemoInput] = useState<string>('');
+    const [memoStatus, setMemoStatus] = useState<MemoStatus>("normal");
 
     useEffect(() => {
         triggerOpen = (identity) => {
@@ -38,7 +40,7 @@ const MemoModal = () => {
             onClick={handleModalClose}
         >
             <div
-                className="bg-white rounded-sm w-100 text-[12px] flex flex-col gap-y-1 relative pb-16 overflow-hidden shadow-lg border border-[#666]"
+                className="bg-white w-100 text-[12px] flex flex-col gap-y-1 relative pb-16 shadow-lg border border-[#666]"
                 onClick={(e) => e.stopPropagation()}>
                 <div className="px-4 py-1.5 font-bold text-[13px] border-b border-[#666]">
                     <span>
@@ -49,14 +51,20 @@ const MemoModal = () => {
                     <span className="font-bold">
                         현재 {boardCategory}
                     </span>
-                    <input
-                        className="w-full border border-gray-300 rounded-md p-2 outline-none"
-                        type="text"
-                        placeholder="메모를 입력하세요."
-                        maxLength={30}
-                        onChange={(e) => setMemoInput(e.target.value)}
-                        value={memoInput}
-                    />
+                    <div className="flex gap-x-1 h-8.75">
+                        <MemoDropdown
+                            value={memoStatus}
+                            onChange={setMemoStatus}
+                        />
+                        <input
+                            className="w-full border border-gray-300 rounded-sm p-2 outline-none"
+                            type="text"
+                            placeholder="메모를 입력하세요."
+                            maxLength={30}
+                            onChange={(e) => setMemoInput(e.target.value)}
+                            value={memoInput}
+                        />
+                    </div>
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
                     <button
