@@ -1,0 +1,43 @@
+import type { IdentityType, MemoStatus, MemoStorage, Site } from "@/types/memoType";
+
+export const memoStorage = storage.defineItem<MemoStorage>(
+    "local:memos",
+    {
+        fallback: {},
+    },
+);
+
+
+interface AddMemoParams {
+    site: Site;
+    boardId: string;
+    identityType: IdentityType;
+    identity: string;
+    memo: string;
+    status: MemoStatus;
+}
+
+export async function addMemo({
+    site,
+    boardId,
+    identityType,
+    identity,
+    memo,
+    status,
+}: AddMemoParams) {
+    const data = await memoStorage.getValue();
+
+    data[site] ??= {};
+    data[site]![boardId] ??= {};
+    data[site]![boardId]![identityType] ??= {};
+
+    data[site]![boardId]![identityType]![identity] = {
+        memo,
+        status,
+        time: new Date().toISOString(),
+    };
+
+    await memoStorage.setValue(data);
+
+    console.log(await memoStorage.getValue());
+}

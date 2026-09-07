@@ -31,9 +31,14 @@ export function initUserDataList() {
             ? userATag?.href.split('/').pop()
             : menu.querySelector('.nick .font_grey')?.textContent
 
+        const isLogin = userIdentity?.startsWith('(') ? 'ip' : 'id';
+
 
         li.addEventListener('click', () => {
-            requestOpenMemoModal(userIdentity);
+            requestOpenMemoModal({
+                identity: userIdentity,
+                identityType: isLogin
+            });
         });
 
         menu.appendChild(li);

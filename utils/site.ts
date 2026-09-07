@@ -1,5 +1,3 @@
-export type Site = 'dcinsde' | 'arca';
-
 export function getSite() {
     const host = window.location.hostname
     if (host.includes('dcinside.com')) return 'dcinside'
@@ -17,4 +15,16 @@ export function getBoardName(): string {
 
     const el = document.querySelector<HTMLElement>('[data-channel-name]');
     return el?.dataset.channelName?.trim() ?? '';
+}
+
+export function getBoardId(): string {
+
+    const site = getSite();
+    if(site === 'dcinside'){
+        const boardId = new URLSearchParams(location.search).get('id');
+
+        return boardId ?? '';
+    }
+
+    return ''
 }

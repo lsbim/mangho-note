@@ -1,1 +1,19 @@
+export type Site = "dcinside" | "arca";
+
 export type MemoStatus = "good" | "normal" | "bad";
+
+export type IdentityType = "id" | "nickname" | "ip";
+
+export interface MemoEntry {
+    memo: string;
+    status: MemoStatus;
+    time: string;
+}
+
+export type MemoStorage = {
+    [site in Site]?: {
+        [boardId: string]: {
+            [identityType in IdentityType]?: Record<string, MemoEntry>;
+        };
+    };
+};

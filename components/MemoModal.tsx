@@ -1,24 +1,32 @@
 // components/MemoModal.tsx
-import type { MemoStatus } from '@/types/memoType';
+import { addMemo } from '@/storage/memoStorage';
+import type { IdentityType, MemoStatus } from '@/types/memoType';
 import { useEffect, useState } from 'react';
 
-let triggerOpen: ((identity: string | undefined) => void) | null = null;
+interface RequestOpenMemoModalParams {
+    identity: string | undefined,
+    identityType: 'id' | 'ip'
+}
+
+let triggerOpen: ((params: RequestOpenMemoModalParams) => void) | null = null;
 
 
-export function requestOpenMemoModal(identity: string | undefined) {
-    triggerOpen?.(identity);
+export function requestOpenMemoModal(params: RequestOpenMemoModalParams) {
+    triggerOpen?.(params);
 }
 
 const MemoModal = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [identity, setIdentity] = useState<string>('');
+    const [identityType, setIdentityType] = useState<string>('');
     const [memoInput, setMemoInput] = useState<string>('');
     const [memoStatus, setMemoStatus] = useState<MemoStatus>("normal");
 
     useEffect(() => {
-        triggerOpen = (identity) => {
+        triggerOpen = (params: RequestOpenMemoModalParams) => {
             setOpen(true)
-            setIdentity(identity ?? '');
+            setIdentity(params.identity ?? '');
+            setIdentityType(params.identityType ?? '')
         };
 
         return () => {
@@ -33,6 +41,28 @@ const MemoModal = () => {
     const handleModalClose = () => setOpen(false)
 
     console.log(identity)
+
+    const handleAddMemo = async () => {
+        const site = getSite();
+        const boardId = getBoardId();
+
+        if (!identity || !boardId || !site) return;
+
+        await addMemo({
+            site,
+            boardId,
+            identityType: identityType as IdentityType,
+            identity,
+            memo: memoInput,
+            status: memoStatus,
+        });
+
+        setOpen(false);
+        setIdentity('')
+        setIdentityType('')
+        setMemoInput('')
+        setMemoStatus('normal')
+    };
 
     return (
         <div
@@ -74,6 +104,7 @@ const MemoModal = () => {
                     </button>
                     <button
                         className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-90"
+                        onClick={handleAddMemo}
                     >
                         등록
                     </button>
