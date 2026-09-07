@@ -1,20 +1,6 @@
+import { STATUS_OPTIONS } from "@/highlight/memoHighlight";
 import type { MemoStatus } from "@/types/memoType";
 import { useState } from "react";
-
-const STATUS_OPTIONS = {
-  good: {
-    label: "좋음",
-    color: "#6B9E5A",
-  },
-  normal: {
-    label: "보통",
-    color: "#B89B45",
-  },
-  bad: {
-    label: "표독",
-    color: "#A45B5B",
-  },
-} as const;
 
 interface MemoDropdownProps {
   value: MemoStatus;
