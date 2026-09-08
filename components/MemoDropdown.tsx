@@ -25,9 +25,6 @@ const MemoDropdown = ({
           <div
             className="h-full w-full rounded-sm absolute left-0 top-0 opacity-70"
             style={{ backgroundColor: current.color }} />
-          <span className="whitespace-nowrap z-20 font-bold">
-            {current.label}
-          </span>
         </div>
 
         <span className="text-[12px]">▼</span>
@@ -50,9 +47,6 @@ const MemoDropdown = ({
                 <div
                   className="h-full w-full absolute left-0 top-0 opacity-50"
                   style={{ backgroundColor: option.color }} />
-                <span className="whitespace-nowrap z-20 font-bold">
-                  {option.label}
-                </span>
               </button>
             );
           })}

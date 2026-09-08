@@ -19,8 +19,9 @@ const MemoModal = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [identity, setIdentity] = useState<string>('');
     const [identityType, setIdentityType] = useState<string>('');
+    const [gameId, setGameId] = useState<string>('');
     const [memoInput, setMemoInput] = useState<string>('');
-    const [memoStatus, setMemoStatus] = useState<MemoStatus>("normal");
+    const [memoStatus, setMemoStatus] = useState<MemoStatus>("yellow");
 
     useEffect(() => {
         triggerOpen = (params: RequestOpenMemoModalParams) => {
@@ -54,14 +55,16 @@ const MemoModal = () => {
             identityType: identityType as IdentityType,
             identity,
             memo: memoInput,
+            gameId,
             status: memoStatus,
         });
 
         setOpen(false);
         setIdentity('')
         setIdentityType('')
+        setGameId('')
         setMemoInput('')
-        setMemoStatus('normal')
+        setMemoStatus('yellow')
     };
 
     return (
@@ -95,6 +98,16 @@ const MemoModal = () => {
                             value={memoInput}
                         />
                     </div>
+                </div>
+                <div className="flex gap-y-1 p-6">
+                    <input
+                        className="w-full border border-gray-300 rounded-sm p-2 outline-none"
+                        type="text"
+                        placeholder="게임 아이디를 입력하세요."
+                        maxLength={30}
+                        onChange={(e) => setGameId(e.target.value)}
+                        value={gameId}
+                    />
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
                     <button

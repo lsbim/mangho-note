@@ -1,21 +1,28 @@
 import type { IdentityType, MemoStorage, Site, } from "@/types/memoType";
 import { memoStorage } from "@/storage/memoStorage";
 
+const OPACITY_STRING = '33'
+
 export const STATUS_OPTIONS = {
-    good: {
-        label: "좋음",
-        color: "#6B9E5A",
-        postBg: "#6B9E5A33",
+    blue: {
+        color: "#4055e3",
+        postBg: "#4055e3" + OPACITY_STRING,
     },
-    normal: {
-        label: "보통",
-        color: "#B89B45",
-        postBg: "#B89B4533",
+    teal: {
+        color: "#009E73",
+        postBg: "#009E73" + OPACITY_STRING,
     },
-    bad: {
-        label: "표독",
-        color: "#A45B5B",
-        postBg: "#A45B5B33",
+    yellow: {
+        color: "#f0df2b",
+        postBg: "#f0df2b" + OPACITY_STRING,
+    },
+    orange: {
+        color: "#f07e13",
+        postBg: "#f07e13" + OPACITY_STRING,
+    },
+    red: {
+        color: "#de1d1d",
+        postBg: "#de1d1d" + OPACITY_STRING,
     },
 } as const;
 

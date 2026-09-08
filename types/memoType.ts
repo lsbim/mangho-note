@@ -1,11 +1,12 @@
 export type Site = "dcinside" | "arca";
 
-export type MemoStatus = "good" | "normal" | "bad";
+export type MemoStatus = "blue" | "teal" | "yellow" | 'orange' | 'red';
 
 export type IdentityType = "id" | "nickname" | "ip";
 
 export interface MemoEntry {
     memo: string;
+    gameId: string;
     status: MemoStatus;
     time: string;
 }

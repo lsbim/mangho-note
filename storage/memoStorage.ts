@@ -14,6 +14,7 @@ interface AddMemoParams {
     identityType: IdentityType;
     identity: string;
     memo: string;
+    gameId: string;
     status: MemoStatus;
 }
 
@@ -23,6 +24,7 @@ export async function addMemo({
     identityType,
     identity,
     memo,
+    gameId,
     status,
 }: AddMemoParams) {
     const data = await memoStorage.getValue();
@@ -33,6 +35,7 @@ export async function addMemo({
 
     data[site]![boardId]![identityType]![identity] = {
         memo,
+        gameId,
         status,
         time: new Date().toISOString(),
     };
