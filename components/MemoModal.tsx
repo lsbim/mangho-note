@@ -99,7 +99,12 @@ const MemoModal = () => {
     return (
         <div
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-9999"
-            onClick={handleModalClose}
+            onMouseDown={(e) => {
+                // currentTarget 비교를 안하면 모달 내부 클릭 시 닫힘
+                if (e.target === e.currentTarget) {
+                    handleModalClose();
+                }
+            }}
         >
             <div
                 className="bg-white w-100 text-[12px] flex flex-col gap-y-1 relative pb-16 shadow-lg border border-[#666]"
@@ -148,15 +153,15 @@ const MemoModal = () => {
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
                     <button
-                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-90"
-                        onClick={handleModalClose}>
-                        닫기
-                    </button>
-                    <button
                         className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-90"
                         onClick={handleAddMemo}
                     >
                         등록
+                    </button>
+                    <button
+                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-90"
+                        onClick={handleModalClose}>
+                        닫기
                     </button>
                 </div>
             </div>
