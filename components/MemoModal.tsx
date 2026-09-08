@@ -1,5 +1,5 @@
 // components/MemoModal.tsx
-import { addMemo } from '@/storage/memoStorage';
+import { addMemo, memoStorage } from '@/storage/memoStorage';
 import type { IdentityType, MemoStatus } from '@/types/memoType';
 import { useEffect, useState } from 'react';
 
@@ -18,17 +18,46 @@ export function requestOpenMemoModal(params: RequestOpenMemoModalParams) {
 const MemoModal = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [identity, setIdentity] = useState<string>('');
-    const [identityType, setIdentityType] = useState<string>('');
+    const [identityType, setIdentityType] = useState<IdentityType>('id');
     const [gameId, setGameId] = useState<string>('');
     const [memoInput, setMemoInput] = useState<string>('');
     const [memoStatus, setMemoStatus] = useState<MemoStatus>("yellow");
 
     useEffect(() => {
-        triggerOpen = (params: RequestOpenMemoModalParams) => {
-            setOpen(true)
+        triggerOpen = async (params: RequestOpenMemoModalParams) => {
             setIdentity(params.identity ?? '');
-            setIdentityType(params.identityType ?? '')
+            setIdentityType(params.identityType)
+
+            setMemoInput('');
+            setMemoStatus('yellow');
+            setGameId('')
+
+            const site = getSite();
+            const boardId = getBoardId();
+
+            if (!params.identity || !boardId || !site) {
+                setOpen(true);
+                return;
+            }
+
+            const data = await memoStorage.getValue();
+
+            const existingMemo = data[site]?.[boardId]?.[params.identityType]?.[params.identity]
+                ?? data[site]?.all_board?.[params.identityType]?.[params.identity];
+
+            if (existingMemo) {
+                setMemoInput(existingMemo.memo);
+                setMemoStatus(existingMemo.status);
+                setGameId(existingMemo.gameId);
+            } else {
+                setMemoInput('');
+                setMemoStatus('yellow');
+                setGameId('')
+            }
+
+            setOpen(true);
         };
+
 
         return () => {
             triggerOpen = null;
@@ -61,7 +90,7 @@ const MemoModal = () => {
 
         setOpen(false);
         setIdentity('')
-        setIdentityType('')
+        setIdentityType('id')
         setGameId('')
         setMemoInput('')
         setMemoStatus('yellow')
@@ -100,7 +129,7 @@ const MemoModal = () => {
                     </div>
                 </div>
                 <div className="flex flex-col gap-y-1 p-4">
-                    <div className="flex gap-x-1">
+                    <div className="flex gap-x-1 items-center">
                         <span className="font-bold">
                             게임 아이디
                         </span>
