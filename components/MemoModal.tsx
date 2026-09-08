@@ -80,7 +80,7 @@ const MemoModal = () => {
                         {identity} 메모
                     </span>
                 </div>
-                <div className="flex flex-col gap-y-1 p-6">
+                <div className="flex flex-col gap-y-1 p-4">
                     <span className="font-bold">
                         현재 {boardCategory}
                     </span>
@@ -99,12 +99,20 @@ const MemoModal = () => {
                         />
                     </div>
                 </div>
-                <div className="flex gap-y-1 p-6">
+                <div className="flex flex-col gap-y-1 p-4">
+                    <div className="flex gap-x-1">
+                        <span className="font-bold">
+                            게임 아이디
+                        </span>
+                        <span className="text-[11px] text-gray-600">
+                            복사할 수 있습니다
+                        </span>
+                    </div>
                     <input
                         className="w-full border border-gray-300 rounded-sm p-2 outline-none"
                         type="text"
                         placeholder="게임 아이디를 입력하세요."
-                        maxLength={30}
+                        maxLength={16}
                         onChange={(e) => setGameId(e.target.value)}
                         value={gameId}
                     />

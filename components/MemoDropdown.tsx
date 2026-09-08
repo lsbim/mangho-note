@@ -31,15 +31,15 @@ const MemoDropdown = ({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-10 mt-1 w-full overflow-hidden rounded-sm bg-white shadow-lg">
+        <div className="absolute left-0 top-full z-10 mt-0.5 w-full overflow-hidden rounded-sm bg-white shadow-lg">
           {(Object.keys(STATUS_OPTIONS) as MemoStatus[]).map((status) => {
             const option = STATUS_OPTIONS[status];
 
             return (
               <button
-                key={status}
+                key={`memo_status_${status}`}
                 type="button"
-                className="flex w-full items-center gap-2 p-2 hover:bg-gray-100 relative cursor-pointer"
+                className="flex w-full items-center gap-2 h-5 hover:bg-gray-300 relative cursor-pointer"
                 onClick={() => {
                   onChange(status);
                   setOpen(false);

@@ -1,7 +1,7 @@
 import type { IdentityType, MemoStorage, Site, } from "@/types/memoType";
 import { memoStorage } from "@/storage/memoStorage";
 
-const OPACITY_STRING = '33'
+const OPACITY_STRING = '29'
 
 export const STATUS_OPTIONS = {
     blue: {
