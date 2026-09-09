@@ -2,6 +2,7 @@ import ReactDOM from "react-dom/client";
 import { defineContentScript } from "wxt/utils/define-content-script";
 import '@/assets/index.css';
 import { initMemoHighlight } from "@/highlight/memoHighlight";
+import { initLongPressGameId } from "@/utils/longPressPost";
 
 export default defineContentScript({
   matches: [
@@ -26,5 +27,6 @@ export default defineContentScript({
     ui.mount();
     initUserDataList();
     initMemoHighlight();
+    initLongPressGameId();
   },
 });

@@ -44,3 +44,16 @@ export async function addMemo({
 
     console.log(await memoStorage.getValue());
 }
+
+export function findMemo(
+    data: MemoStorage,
+    site: Site,
+    boardId: string,
+    identityType: IdentityType,
+    identity: string,
+) {
+    return (
+        data[site]?.[boardId]?.[identityType]?.[identity] ??
+        data[site]?.all_board?.[identityType]?.[identity]
+    );
+}

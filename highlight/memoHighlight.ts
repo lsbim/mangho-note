@@ -1,5 +1,5 @@
 import type { IdentityType, MemoStorage, Site, } from "@/types/memoType";
-import { memoStorage } from "@/storage/memoStorage";
+import { findMemo, memoStorage } from "@/storage/memoStorage";
 
 const OPACITY_STRING = '29'
 
@@ -25,20 +25,6 @@ export const STATUS_OPTIONS = {
         postBg: "#de1d1d" + OPACITY_STRING,
     },
 } as const;
-
-function findMemo(
-    data: MemoStorage,
-    site: Site,
-    boardId: string,
-    identityType: IdentityType,
-    identity: string,
-) {
-    // 현재 게시판의 메모가 최우선 적용
-    return (
-        data[site]?.[boardId]?.[identityType]?.[identity] ??
-        data[site]?.all_board?.[identityType]?.[identity]
-    );
-}
 
 function applyMemoToPost(
     post: HTMLElement,
