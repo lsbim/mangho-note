@@ -3,6 +3,7 @@ import { getPostIdentity } from '@/utils/postIdentity';
 import { getSite } from '@/utils/site';
 import { getBoardId } from '@/utils/site';
 import { onNewPost } from '@/utils/postWatcher';
+import { showToast } from '@/components/Toast';
 
 const LONG_PRESS_MS = 1000;
 
@@ -30,9 +31,9 @@ async function copyGameId(post: HTMLElement) {
 
     try {
         await navigator.clipboard.writeText(memo.gameId);
-        console.log(`복사된 gameId: ${memo.gameId}`)
+        showToast(`${memo?.gameId} 복사되었습니다.`, 'success');
     } catch (error) {
-        console.error(`복사 실패!! gameId: ${memo.gameId}`)
+        showToast('복사에 실패했습니다.', 'error');
     }
 }
 

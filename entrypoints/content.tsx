@@ -3,6 +3,7 @@ import { defineContentScript } from "wxt/utils/define-content-script";
 import '@/assets/index.css';
 import { initMemoHighlight } from "@/highlight/memoHighlight";
 import { initLongPressGameId } from "@/utils/longPressPost";
+import Toast from "@/components/Toast";
 
 export default defineContentScript({
   matches: [
@@ -17,7 +18,12 @@ export default defineContentScript({
 
       onMount: (container) => {
         const root = ReactDOM.createRoot(container);
-        root.render(<MemoModal />);
+        root.render(
+          <>
+            <MemoModal />
+            <Toast />
+          </>
+        )
         return root;
       },
 
