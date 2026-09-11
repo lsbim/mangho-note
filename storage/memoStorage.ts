@@ -45,7 +45,7 @@ export async function addMemo({
     console.log(await memoStorage.getValue());
 }
 
-export function findMemo(
+export function findMemoByIdentity(
     data: MemoStorage,
     site: Site,
     boardId: string,

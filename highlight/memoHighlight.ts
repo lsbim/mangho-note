@@ -1,5 +1,5 @@
+import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
 import type { IdentityType, MemoStorage, Site, } from "@/types/memoType";
-import { findMemo, memoStorage } from "@/storage/memoStorage";
 
 const OPACITY_STRING = '29'
 
@@ -49,7 +49,7 @@ function applyMemoToPost(
 
     if (!identityType || !identity) return;
 
-    const memo = findMemo(
+    const memo = findMemoByIdentity(
         data,
         site,
         boardId,

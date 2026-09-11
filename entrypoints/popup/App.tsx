@@ -1,15 +1,13 @@
+import MemoList from "./components/MemoList";
 
 
 function App() {
 
-  
-  
+
   return (
-    <>
-      <div className="flex flex-col items-center justify-center">
-        <h1>Hello World</h1>
-      </div>
-    </>
+    <div className="flex flex-col items-center justify-center w-150 h-100 p-6">
+      <MemoList />
+    </div>
   );
 }
 

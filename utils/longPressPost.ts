@@ -1,9 +1,8 @@
-import { findMemo, memoStorage } from '@/storage/memoStorage';
-import { getPostIdentity } from '@/utils/postIdentity';
-import { getSite } from '@/utils/site';
-import { getBoardId } from '@/utils/site';
-import { onNewPost } from '@/utils/postWatcher';
 import { showToast } from '@/components/Toast';
+import { findMemoByIdentity, memoStorage } from '@/storage/memoStorage';
+import { getPostIdentity } from '@/utils/postIdentity';
+import { onNewPost } from '@/utils/postWatcher';
+import { getBoardId, getSite } from '@/utils/site';
 
 const LONG_PRESS_MS = 1000;
 
@@ -19,7 +18,7 @@ async function copyGameId(post: HTMLElement) {
 
     // 누르는 순간 storage 조회
     const data = await memoStorage.getValue();
-    const memo = findMemo(
+    const memo = findMemoByIdentity(
         data,
         site,
         boardId,
