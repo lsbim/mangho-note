@@ -76,15 +76,19 @@ const MemoModal = () => {
         const site = getSite();
         const boardId = getBoardId();
 
-        if (!identity || !boardId || !site) return;
+        const trimmedIdentity = identity.trim();
+        const trimmedGameId = gameId.trim();
+        const trimmedMemo = memoInput.trim();
+
+        if (!trimmedIdentity || !boardId || !site) return;
 
         await addMemo({
             site,
             boardId,
-            identityType: identityType as IdentityType,
-            identity,
-            memo: memoInput,
-            gameId,
+            identityType,
+            identity: trimmedIdentity,
+            memo: trimmedMemo,
+            gameId: trimmedGameId,
             status: memoStatus,
         });
 
@@ -110,9 +114,18 @@ const MemoModal = () => {
                 className="bg-white w-100 text-[12px] flex flex-col gap-y-1 relative pb-16 shadow-lg border border-[#666]"
                 onClick={(e) => e.stopPropagation()}>
                 <div className="px-4 py-1.5 font-bold text-[13px] border-b border-[#666]">
-                    <span>
-                        {identity} 메모
-                    </span>
+                    <div className="flex gap-x-2 items-center">
+                        <input
+                            max={16}
+                            spellCheck={false}
+                            className="focus:outline-none border border-black w-25 py-0.5 px-2"
+                            onChange={(e) => setIdentity(e.target.value)}
+                            value={identity}
+                        />
+                        <span>
+                            메모
+                        </span>
+                    </div>
                 </div>
                 <div className="flex flex-col gap-y-1 p-4">
                     <span className="font-bold">
