@@ -70,7 +70,7 @@ const MemoModal = () => {
 
     const handleModalClose = () => setOpen(false)
 
-    console.log(identity)
+    // console.log(identity)
 
     const handleAddMemo = async () => {
         const site = getSite();

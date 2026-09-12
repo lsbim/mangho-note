@@ -33,10 +33,15 @@ export function initUserDataList() {
 
         const isLogin = userIdentity?.startsWith('(') ? 'ip' : 'id';
 
+        const resultIdentity = isLogin === 'ip' &&
+            userIdentity?.startsWith('(') &&
+            userIdentity?.endsWith(')')
+            ? userIdentity.slice(1, -1)
+            : userIdentity;
 
         li.addEventListener('click', () => {
             requestOpenMemoModal({
-                identity: userIdentity,
+                identity: resultIdentity,
                 identityType: isLogin
             });
         });
