@@ -1,5 +1,7 @@
-import { memoStorage } from '@/storage/memoStorage';
-import type { IdentityType, MemoStatus, Site } from '@/types/memoType';
+import { STATUS_OPTIONS, STATUS_ORDER } from '@/highlight/memoHighlight';
+import { deleteMemo, memoStorage } from '@/storage/memoStorage';
+import type { IdentityType, MemoStatus, MemoStorage, Site } from '@/types/memoType';
+import { memo } from 'react';
 
 interface MemoListItem {
     site: Site;
@@ -12,14 +14,15 @@ interface MemoListItem {
     time: string;
 }
 
-type SortKey = 'site' | 'boardId' | 'identity' | 'gameId' | 'time';
+type SortKey = 'status' | 'site' | 'boardId' | 'identity' | 'gameId' | 'time';
 
 const COLUMNS: { key: SortKey; label: string; widthClass: string }[] = [
-    { key: 'site', label: '사이트', widthClass: 'w-[14%]' },
-    { key: 'boardId', label: '게시판', widthClass: 'w-[14%]' },
-    { key: 'identity', label: '아이디', widthClass: 'w-[20%]' },
+    { key: 'status', label: '색', widthClass: 'w-[6%]' },
+    { key: 'site', label: '사이트', widthClass: 'w-[11%]' },
+    { key: 'boardId', label: '게시판', widthClass: 'w-[13%]' },
+    { key: 'identity', label: '아이디', widthClass: 'w-[16%]' },
     { key: 'gameId', label: '인게임', widthClass: 'w-[15%]' },
-    { key: 'time', label: '등록일', widthClass: 'w-[17%]' },
+    { key: 'time', label: '등록일', widthClass: 'w-[14%]' },
 ];
 
 const MemoList = () => {
@@ -31,10 +34,12 @@ const MemoList = () => {
     });
 
     useEffect(() => {
-        memoStorage.getValue().then((value) => {
+
+        const flatMemoList = (v: MemoStorage): MemoListItem[] => {
+
             const result: MemoListItem[] = [];
 
-            for (const [site, boards] of Object.entries(value)) { // [dcinside, {...}]
+            for (const [site, boards] of Object.entries(v)) { // [dcinside, {...}]
                 for (const [boardId, identityTypes] of Object.entries(boards ?? {})) { // [bser, {...}]
                     for (const [identityType, identities] of Object.entries(identityTypes ?? {})) { // [id, {...}]
                         for (const [identity, entry] of Object.entries(identities ?? {})) { // [myId, {...}]
@@ -51,16 +56,27 @@ const MemoList = () => {
                 }
             }
 
-            setMemoItemList(result);
+            return result;
+        }
+
+        memoStorage.getValue().then((value) => setMemoItemList(flatMemoList(value)));
+
+        const unwatch = memoStorage.watch((newValue) => {
+            setMemoItemList(flatMemoList(newValue));
         });
+
+        return () => unwatch();
     }, []);
 
     if (!memoItemList) return;
 
     const sortedList = useMemo(() => {
-        const sorted = [...memoItemList].sort((a, b) =>
-            a[sort.key].localeCompare(b[sort.key]),
-        );
+        const sorted = [...memoItemList].sort((a, b) => {
+            if (sort.key === 'status') {
+                return STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status);
+            }
+            return a[sort.key].localeCompare(b[sort.key]);
+        });
 
         return sort.direction === 'asc' ? sorted : sorted.reverse();
     }, [memoItemList, sort]);
@@ -80,13 +96,15 @@ const MemoList = () => {
             </div>
 
             <div className="h-[60%] overflow-y-auto relative">
-                <table className="w-full border-collapse text-sm table-fixed">
+                <table className="w-full border-collapse table-fixed">
                     <colgroup>
                         {COLUMNS.map((col) => (
                             <col key={col.key} className={col.widthClass} />
                         ))}
                         {/* 메모 칸 */}
                         <col className="w-[20%]" />
+                        {/* 삭제 칸 */}
+                        <col className="w-[5%]" />
                     </colgroup>
                     <thead className="sticky top-0 z-10 bg-white">
                         <tr className="border-b">
@@ -98,7 +116,7 @@ const MemoList = () => {
                                         key={col.key}
                                         scope="col"
                                         aria-sort={isActive ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}
-                                        className="cursor-pointer select-none px-2 py-1 text-left font-bold text-[14px]"
+                                        className="cursor-pointer select-none px-2 py-1 text-center font-bold text-[14px]"
                                         onClick={() => handleSort(col.key)}
                                     >
                                         <div className="flex items-center gap-x-1">
@@ -113,7 +131,7 @@ const MemoList = () => {
                                     </th>
                                 );
                             })}
-                            <th scope="col" className="px-2 py-1 text-left font-bold text-[14px]">
+                            <th scope="col" className="px-2 py-1 text-center font-bold text-[14px]">
                                 메모
                             </th>
                         </tr>
@@ -124,13 +142,21 @@ const MemoList = () => {
                             const memoDate = memoDateObj.toLocaleDateString('sv-SE');
                             const memoTime = memoDateObj.toLocaleTimeString('en-GB');
 
-                            const colBgColor = idx % 2 === 0 ? 'bg-gray-200' : ''
+                            // const colBgColor = idx % 2 === 0 ? 'bg-gray-200' : ''
+                            const colBgColor = STATUS_OPTIONS[item.status].postBg;
+                            const colBorderColor = STATUS_OPTIONS[item.status].color;
+
 
                             return (
                                 <tr
                                     key={`${item.site}-${item.boardId}-${item.identityType}-${item.identity}`}
-                                    className={`text-[13px] ${colBgColor}`}
+                                    className={`text-[13px]`}
                                 >
+                                    <td className="px-2 py-1 border"
+                                        style={{
+                                            backgroundColor: colBgColor,
+                                            borderColor: colBorderColor
+                                        }} />
                                     <td className="px-2 py-1">{item.site}</td>
                                     <td className="px-2 py-1 truncate" title={item.boardId}>{item.boardId}</td>
                                     <td className="px-2 py-1 truncate">{item.identity}</td>
@@ -139,6 +165,17 @@ const MemoList = () => {
                                         {memoDate}
                                     </td>
                                     <td className="px-2 py-1 truncate" title={item.memo}>{item.memo}</td>
+                                    <td className="px-2 py-1 truncate cursor-pointer hover:text-black text-gray-500"
+                                    onClick={() => deleteMemo(
+                                        item.site,
+                                        item.boardId,
+                                        item.identityType,
+                                        item.identity
+                                    )}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                        </svg>
+                                    </td>
                                 </tr>
                             );
                         })}

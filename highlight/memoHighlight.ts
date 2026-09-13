@@ -1,5 +1,5 @@
 import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
-import type { IdentityType, MemoStorage, Site, } from "@/types/memoType";
+import type { IdentityType, MemoStatus, MemoStorage, Site, } from "@/types/memoType";
 
 const OPACITY_STRING = '29'
 
@@ -25,6 +25,8 @@ export const STATUS_OPTIONS = {
         postBg: "#de1d1d" + OPACITY_STRING,
     },
 } as const;
+
+export const STATUS_ORDER = Object.keys(STATUS_OPTIONS) as MemoStatus[];
 
 function applyMemoToPost(
     post: HTMLElement,
@@ -57,7 +59,13 @@ function applyMemoToPost(
         identity,
     );
 
-    if (!memo) return;
+    if (!memo) {
+        if (post.dataset.manghoMemo) {
+            post.style.backgroundColor = "";
+            delete post.dataset.manghoMemo;
+        }
+        return;
+    }
 
     post.style.backgroundColor = STATUS_OPTIONS[memo.status].postBg;
     post.dataset.manghoMemo = "true";

@@ -45,6 +45,19 @@ export async function addMemo({
     console.log(await memoStorage.getValue());
 }
 
+export async function deleteMemo(
+    site: Site,
+    boardId: string,
+    identityType: IdentityType,
+    identity: string,
+) {
+    const data = await memoStorage.getValue();
+
+    delete data[site]?.[boardId]?.[identityType]?.[identity];
+
+    await memoStorage.setValue(data);
+}
+
 export function findMemoByIdentity(
     data: MemoStorage,
     site: Site,
