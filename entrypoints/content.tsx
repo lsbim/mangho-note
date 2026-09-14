@@ -22,6 +22,7 @@ export default defineContentScript({
           <>
             <MemoModal />
             <Toast />
+            <MemoTooltip />
           </>
         )
         return root;

@@ -63,12 +63,16 @@ function applyMemoToPost(
         if (post.dataset.manghoMemo) {
             post.style.backgroundColor = "";
             delete post.dataset.manghoMemo;
+            delete post.dataset.manghoMemoText;
         }
         return;
     }
 
     post.style.backgroundColor = STATUS_OPTIONS[memo.status].postBg;
     post.dataset.manghoMemo = "true";
+    post.dataset.manghoMemoText = memo.gameId
+        ? `${memo.gameId}\n${memo.memo}`
+        : memo.memo;
 }
 
 export async function initMemoHighlight() {
