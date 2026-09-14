@@ -40,7 +40,7 @@ const Toast = () => {
     return (
         <RadixToast.Provider
             swipeDirection="right"
-            duration={4000}>
+            duration={2500}>
             {toasts.map((toast) => {
                 const { color, icon } = TOAST_TYPE[toast.type];
                 return (

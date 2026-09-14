@@ -80,6 +80,18 @@ const MemoModal = () => {
         const trimmedGameId = gameId.trim();
         const trimmedMemo = memoInput.trim();
 
+        if (!trimmedIdentity) {
+            showToast('아이디를 입력해주세요.', 'error');
+            return;
+        }
+        if (!trimmedMemo) {
+            showToast('메모를 입력해주세요.', 'error');
+            return;
+        }
+        if (!trimmedGameId) {
+            showToast('게임 아이디를 입력해주세요.', 'error');
+            return;
+        }
         if (!trimmedIdentity || !boardId || !site) return;
 
         await addMemo({
