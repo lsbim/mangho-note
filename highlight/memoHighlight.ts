@@ -1,5 +1,6 @@
 import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
 import type { IdentityType, MemoStatus, MemoStorage, Site, } from "@/types/memoType";
+import { getSettings, initSettingsCache } from "./settingCache";
 
 const OPACITY_STRING = '29'
 
@@ -34,6 +35,15 @@ function applyMemoToPost(
     site: Site,
     boardId: string,
 ) {
+    if (!getSettings().highlightEnabled) {
+        if (post.dataset.manghoMemo) {
+            post.style.backgroundColor = "";
+            delete post.dataset.manghoMemo;
+            delete post.dataset.manghoMemoText;
+        }
+        return;
+    }
+
     const writer = post.querySelector<HTMLElement>(".ub-writer");
 
     if (!writer) return;
@@ -91,12 +101,12 @@ export async function initMemoHighlight() {
         });
     };
 
-    applyAll();
-
-    const stopWatch = memoStorage.watch((newData) => {
+    const stopMemoWatch = memoStorage.watch((newData) => {
         data = newData;
         applyAll();
     });
+
+    const stopSettingsWatch = await initSettingsCache(applyAll);
 
     // 동적으로 추가되는 게시물 검사(예시: dcrefresher)
     const observer = new MutationObserver((mutations) => {
@@ -122,7 +132,8 @@ export async function initMemoHighlight() {
     });
 
     return () => {
-        stopWatch();
+        stopMemoWatch();
+        stopSettingsWatch();
         observer.disconnect();
     };
 }

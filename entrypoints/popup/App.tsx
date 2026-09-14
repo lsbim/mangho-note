@@ -1,4 +1,5 @@
 import MemoList from "./components/MemoList";
+import SettingsTab from "./components/SettingTab";
 
 const tabs = [
   { id: 0, label: "메모" },
@@ -27,12 +28,12 @@ function App() {
           ))}
         </div>
       </div>
-      <div className="h-[85%]">
+      <div className="h-[85%] w-full">
         <div className={tab === 0 ? 'h-full' : 'hidden'}>
           <MemoList />
         </div>
         <div className={tab === 1 ? 'h-full' : 'hidden'}>
-          
+          <SettingsTab />
         </div>
       </div>
     </div>

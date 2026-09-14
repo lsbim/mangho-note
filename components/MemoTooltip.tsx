@@ -1,3 +1,4 @@
+import { getSettings } from "@/highlight/settingCache";
 
 interface TooltipState {
     visible: boolean;
@@ -17,6 +18,8 @@ const MemoTooltip = () => {
 
     useEffect(() => {
         function handleMouseOver(e: MouseEvent) {
+            if (!getSettings().tooltipEnabled) return;
+
             const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-memo]');
             if (!target) return;
 
