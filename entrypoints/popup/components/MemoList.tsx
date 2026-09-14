@@ -133,7 +133,15 @@ const MemoList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {sortedList.map((item, idx) => {
+                    {sortedList.length === 0 ? (
+                        <tr>
+                            <td colSpan={COLUMNS.length + 2} className="h-64">
+                                <div className="flex h-full items-center justify-center text-zinc-400 text-[20px] font-bold">
+                                    메모가 없습니다.
+                                </div>
+                            </td>
+                        </tr>
+                    ) : sortedList.map((item, idx) => {
                         const memoDateObj = new Date(item.time);
                         const memoDate = memoDateObj.toLocaleDateString('sv-SE');
                         const memoTime = memoDateObj.toLocaleTimeString('en-GB');
