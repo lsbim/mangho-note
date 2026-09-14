@@ -15,10 +15,10 @@ function App() {
         <span className="font-bold text-[18px]">
           망호 메모
         </span>
-        <div className="text-zinc-600 font-bold text-[16px] gap-x-4 flex">
+        <div className="text-zinc-400 font-bold text-[16px] gap-x-4 flex">
           {tabs.map(tabItem => (
             <button
-              className={`cursor-pointer ${tab === tabItem.id ? "text-black" : 'hover:text-zinc-500'}`}
+              className={`cursor-pointer ${tab === tabItem.id ? "text-zinc-900" : 'hover:text-zinc-300'}`}
               key={tabItem.id}
               onClick={() => setTab(tabItem.id)}
             >
@@ -28,7 +28,12 @@ function App() {
         </div>
       </div>
       <div className="h-[85%]">
-        {tab === 0 && (<MemoList />)}
+        <div className={tab === 0 ? 'h-full' : 'hidden'}>
+          <MemoList />
+        </div>
+        <div className={tab === 1 ? 'h-full' : 'hidden'}>
+          
+        </div>
       </div>
     </div>
   );
