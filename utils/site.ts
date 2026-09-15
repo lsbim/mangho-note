@@ -20,10 +20,14 @@ export function getBoardName(): string {
 export function getBoardId(): string {
 
     const site = getSite();
-    if(site === 'dcinside'){
+    if (site === 'dcinside') {
         const boardId = new URLSearchParams(location.search).get('id');
 
         return boardId ?? '';
+    } else if (site === 'arca') {
+        const segments = location.pathname.split('/').filter(Boolean);
+        const bIndex = segments.indexOf('b');
+        return bIndex !== -1 ? (segments[bIndex + 1] ?? '') : '';
     }
 
     return ''

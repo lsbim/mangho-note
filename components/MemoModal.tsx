@@ -1,17 +1,11 @@
 // components/MemoModal.tsx
 import { addMemo, memoStorage } from '@/storage/memoStorage';
-import type { IdentityType, MemoStatus } from '@/types/memoType';
+import type { identityData, IdentityType, MemoStatus } from '@/types/memoType';
 import { useEffect, useState } from 'react';
 
-interface RequestOpenMemoModalParams {
-    identity: string | undefined,
-    identityType: 'id' | 'ip'
-}
+let triggerOpen: ((params: identityData) => void) | null = null;
 
-let triggerOpen: ((params: RequestOpenMemoModalParams) => void) | null = null;
-
-
-export function requestOpenMemoModal(params: RequestOpenMemoModalParams) {
+export function requestOpenMemoModal(params: identityData) {
     triggerOpen?.(params);
 }
 
@@ -24,7 +18,7 @@ const MemoModal = () => {
     const [memoStatus, setMemoStatus] = useState<MemoStatus>("yellow");
 
     useEffect(() => {
-        triggerOpen = async (params: RequestOpenMemoModalParams) => {
+        triggerOpen = async (params: identityData) => {
             setIdentity(params.identity ?? '');
             setIdentityType(params.identityType)
 
@@ -34,6 +28,8 @@ const MemoModal = () => {
 
             const site = getSite();
             const boardId = getBoardId();
+
+            console.log(site, boardId)
 
             if (!params.identity || !boardId || !site) {
                 setOpen(true);

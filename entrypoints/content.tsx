@@ -4,6 +4,7 @@ import '@/assets/index.css';
 import { initMemoHighlight } from "@/highlight/memoHighlight";
 import { initLongPressGameId } from "@/utils/longPressPost";
 import Toast from "@/components/Toast";
+import { initUserMenu } from "@/utils/userMenu";
 
 export default defineContentScript({
   matches: [
@@ -12,6 +13,11 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
+    initUserDataList();
+    initMemoHighlight();
+    initLongPressGameId();
+    initUserMenu();
+
     const ui = await createShadowRootUi(ctx, {
       name: 'mangho-note',
       position: 'inline',
@@ -23,6 +29,7 @@ export default defineContentScript({
             <MemoModal />
             <Toast />
             <MemoTooltip />
+            <UserActionMenu />
           </>
         )
         return root;
@@ -32,8 +39,5 @@ export default defineContentScript({
     });
 
     ui.mount();
-    initUserDataList();
-    initMemoHighlight();
-    initLongPressGameId();
   },
 });

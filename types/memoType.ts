@@ -4,6 +4,11 @@ export type MemoStatus = "blue" | "teal" | "yellow" | 'orange' | 'red';
 
 export type IdentityType = "id" | "nickname" | "ip";
 
+export interface identityData {
+    identity: string;
+    identityType: IdentityType
+}
+
 export interface MemoEntry {
     memo: string;
     gameId: string;

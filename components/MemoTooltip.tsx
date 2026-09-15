@@ -1,4 +1,4 @@
-import { getSettings } from "@/highlight/settingCache";
+import { getSettings } from "@/cache/settingCache";
 
 interface TooltipState {
     visible: boolean;

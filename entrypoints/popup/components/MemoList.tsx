@@ -90,7 +90,7 @@ const MemoList = () => {
     }
 
     return (
-        <div className="h-full w-full overflow-y-auto relative scrollbar-gutter-stable">
+        <div className="h-full w-full overflow-y-auto relative scrollbar-gutter-stable p-4">
             <table className="w-full border-collapse table-fixed">
                 <colgroup>
                     {COLUMNS.map((col) => (

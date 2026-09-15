@@ -41,7 +41,7 @@ export function initUserDataList() {
 
         li.addEventListener('click', () => {
             requestOpenMemoModal({
-                identity: resultIdentity,
+                identity: resultIdentity ?? '',
                 identityType: isLogin
             });
         });
