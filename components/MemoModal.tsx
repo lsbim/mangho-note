@@ -129,6 +129,7 @@ const MemoModal = () => {
                             className="focus:outline-none border border-black w-25 py-0.5 px-2"
                             onChange={(e) => setIdentity(e.target.value)}
                             value={identity}
+                            onKeyDown={(e) => e.stopPropagation()}
                         />
                         <span>
                             메모
@@ -151,6 +152,7 @@ const MemoModal = () => {
                             maxLength={30}
                             onChange={(e) => setMemoInput(e.target.value)}
                             value={memoInput}
+                            onKeyDown={(e) => e.stopPropagation()}
                         />
                     </div>
                 </div>
@@ -170,6 +172,7 @@ const MemoModal = () => {
                         maxLength={16}
                         onChange={(e) => setGameId(e.target.value)}
                         value={gameId}
+                        onKeyDown={(e) => e.stopPropagation()}
                     />
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
