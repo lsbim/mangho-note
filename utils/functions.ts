@@ -2,7 +2,6 @@ import type { identityData } from "@/types/memoType";
 
 export function parseArcaIdentity(el: HTMLElement): identityData | undefined {
     const memberInfo = el?.dataset?.filter
-
     if (!memberInfo) return undefined;
 
     // data-filter='가나다#123'

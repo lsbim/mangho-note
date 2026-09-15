@@ -44,19 +44,30 @@ function applyMemoToPost(
         return;
     }
 
-    const writer = post.querySelector<HTMLElement>(".ub-writer");
-
+    const writer = site === 'dcinside'
+        ? post.querySelector<HTMLElement>(".ub-writer")
+        : post.querySelector<HTMLElement>(".user-info")
     if (!writer) return;
 
     let identityType: IdentityType | undefined;
     let identity: string | undefined;
 
-    if (writer.dataset.uid) {
-        identityType = "id";
-        identity = writer.dataset.uid;
-    } else if (writer.dataset.ip) {
-        identityType = "ip";
-        identity = writer.dataset.ip;
+    if (site === "dcinside") {
+        if (writer.dataset.uid) {
+            identityType = "id";
+            identity = writer.dataset.uid;
+        } else if (writer.dataset.ip) {
+            identityType = "ip";
+            identity = writer.dataset.ip;
+        }
+    } else {
+        const filterEl = writer.querySelector<HTMLElement>('[data-filter]');
+        if (!filterEl) return;
+
+        const identityData = parseArcaIdentity(filterEl);
+
+        identity = identityData?.identity;
+        identityType = identityData?.identityType;
     }
 
     if (!identityType || !identity) return;
@@ -94,19 +105,24 @@ export async function initMemoHighlight() {
     let data = await memoStorage.getValue();
 
     const applyAll = () => {
-        const posts = document.querySelectorAll<HTMLElement>(".ub-content");
+        const posts = site === 'dcinside'
+            ? document.querySelectorAll<HTMLElement>(".ub-content")
+            : document.querySelectorAll<HTMLElement>(".vrow.column");
+
 
         posts.forEach((post) => {
             applyMemoToPost(post, data, site, boardId);
         });
     };
 
+    
     const stopMemoWatch = memoStorage.watch((newData) => {
         data = newData;
         applyAll();
     });
-
+    
     const stopSettingsWatch = await initSettingsCache(applyAll);
+    applyAll();
 
     // 동적으로 추가되는 게시물 검사(예시: dcrefresher)
     const observer = new MutationObserver((mutations) => {
@@ -114,14 +130,21 @@ export async function initMemoHighlight() {
             mutation.addedNodes.forEach((node) => {
                 if (!(node instanceof HTMLElement)) return;
 
-                if (node.matches(".ub-content")) {
+                if (node.matches(".ub-content") || node.matches(".vrow.column")) {
                     applyMemoToPost(node, data, site, boardId);
                 }
 
-                node.querySelectorAll<HTMLElement>(".ub-content")
-                    .forEach((post) => {
-                        applyMemoToPost(post, data, site, boardId);
-                    });
+                if (site === 'dcinside') {
+                    node.querySelectorAll<HTMLElement>(".ub-content")
+                        .forEach((post) => {
+                            applyMemoToPost(post, data, site, boardId);
+                        });
+                } else {
+                    node.querySelectorAll<HTMLElement>(".vrow.column")
+                        .forEach((post) => {
+                            applyMemoToPost(post, data, site, boardId);
+                        });
+                }
             });
         });
     });

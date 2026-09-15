@@ -13,6 +13,7 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
+    console.log('[망호메모] content script 진입', location.href);
     initUserDataList();
     initMemoHighlight();
     initLongPressGameId();
