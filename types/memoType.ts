@@ -1,6 +1,6 @@
 export type Site = "dcinside" | "arca";
 
-export type MemoStatus = "blue" | "teal" | "yellow" | 'orange' | 'red';
+export type MemoStatus = "blue" | "teal" | "yellow" | 'orange' | 'purple';
 
 export type IdentityType = "id" | "nickname" | "ip";
 

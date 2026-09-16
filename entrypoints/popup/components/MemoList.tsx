@@ -1,4 +1,4 @@
-import { STATUS_OPTIONS, STATUS_ORDER } from '@/highlight/memoHighlight';
+import { MEMO_STATUS_OPTIONS, STATUS_ORDER } from '@/highlight/memoHighlight';
 import { deleteMemo, memoStorage } from '@/storage/memoStorage';
 import type { IdentityType, MemoStatus, MemoStorage, Site } from '@/types/memoType';
 import { memo } from 'react';
@@ -147,8 +147,8 @@ const MemoList = () => {
                         const memoTime = memoDateObj.toLocaleTimeString('en-GB');
 
                         // const colBgColor = idx % 2 === 0 ? 'bg-gray-200' : ''
-                        const colBgColor = STATUS_OPTIONS[item.status].postBg;
-                        const colBorderColor = STATUS_OPTIONS[item.status].color;
+                        const colBgColor = MEMO_STATUS_OPTIONS[item.status].postBg;
+                        const colBorderColor = MEMO_STATUS_OPTIONS[item.status].color;
 
 
                         return (

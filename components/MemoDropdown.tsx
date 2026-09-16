@@ -1,4 +1,4 @@
-import { STATUS_OPTIONS } from "@/highlight/memoHighlight";
+import { MEMO_STATUS_OPTIONS } from "@/highlight/memoHighlight";
 import type { MemoStatus } from "@/types/memoType";
 import { useState } from "react";
 
@@ -13,7 +13,7 @@ const MemoDropdown = ({
 }: MemoDropdownProps) => {
   const [open, setOpen] = useState(false);
 
-  const current = STATUS_OPTIONS[value];
+  const current = MEMO_STATUS_OPTIONS[value];
 
   return (
     <div className="relative w-25 h-full">
@@ -23,7 +23,7 @@ const MemoDropdown = ({
         onClick={() => setOpen((prev) => !prev)}>
         <div className="flex items-center gap-2 w-full">
           <div
-            className="h-full w-full rounded-sm absolute left-0 top-0 opacity-70"
+            className="h-full w-full rounded-sm absolute left-0 top-0 opacity-60"
             style={{ backgroundColor: current.color }} />
         </div>
 
@@ -32,8 +32,8 @@ const MemoDropdown = ({
 
       {open && (
         <div className="absolute left-0 top-full z-10 mt-0.5 w-full overflow-hidden rounded-sm bg-white shadow-lg">
-          {(Object.keys(STATUS_OPTIONS) as MemoStatus[]).map((status) => {
-            const option = STATUS_OPTIONS[status];
+          {(Object.keys(MEMO_STATUS_OPTIONS) as MemoStatus[]).map((status) => {
+            const option = MEMO_STATUS_OPTIONS[status];
 
             return (
               <button

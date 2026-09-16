@@ -4,10 +4,10 @@ import { getSettings, initSettingsCache } from "../cache/settingCache";
 
 const OPACITY_STRING = '29'
 
-export const STATUS_OPTIONS = {
+export const MEMO_STATUS_OPTIONS = {
     blue: {
-        color: "#4055e3",
-        postBg: "#4055e3" + OPACITY_STRING,
+        color: "#0072B2",
+        postBg: "#0072B2" + OPACITY_STRING,
     },
     teal: {
         color: "#009E73",
@@ -21,13 +21,13 @@ export const STATUS_OPTIONS = {
         color: "#f07e13",
         postBg: "#f07e13" + OPACITY_STRING,
     },
-    red: {
-        color: "#de1d1d",
-        postBg: "#de1d1d" + OPACITY_STRING,
+    purple: {
+        color: "#CC79A7",
+        postBg: "#CC79A7" + OPACITY_STRING,
     },
 } as const;
 
-export const STATUS_ORDER = Object.keys(STATUS_OPTIONS) as MemoStatus[];
+export const STATUS_ORDER = Object.keys(MEMO_STATUS_OPTIONS) as MemoStatus[];
 
 function applyMemoToPost(
     post: HTMLElement,
@@ -89,7 +89,7 @@ function applyMemoToPost(
         return;
     }
 
-    post.style.backgroundColor = STATUS_OPTIONS[memo.status].postBg;
+    post.style.backgroundColor = MEMO_STATUS_OPTIONS[memo.status].postBg;
     post.dataset.manghoMemo = "true";
     post.dataset.manghoMemoText = memo.gameId
         ? `${memo.gameId}\n${memo.memo}`
