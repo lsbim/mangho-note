@@ -1,6 +1,5 @@
 import { showToast } from '@/components/Toast';
 import { findMemoByIdentity, memoStorage } from '@/storage/memoStorage';
-import { getPostIdentity } from '@/utils/postIdentity';
 import { onNewPost } from '@/utils/postWatcher';
 import { getBoardId, getSite } from '@/utils/site';
 

@@ -1,7 +1,5 @@
 import { requestOpenMemoModal } from '@/components/MemoModal';
 import { requestOpenUserActionMenu } from '@/components/UserActionMenu';
-import type { identityData } from '@/types/memoType';
-import { parseArcaIdentity } from './functions';
 
 // 다른 사이트 추가 시 객체로 만들고 param과 일치하는 셀렉터로
 const NICKNAME_SELECTOR = '.user-info';
@@ -19,7 +17,7 @@ export function initUserMenu() {
         const filterEl = target.querySelector<HTMLElement>('a[data-filter]');
         if (!filterEl) return;
 
-        const identityData = parseArcaIdentity(filterEl);
+        const identityData = getPostIdentity(target, 'arca');
         if (!identityData) return;
 
         const anchor = filterEl instanceof HTMLAnchorElement ? filterEl : null;

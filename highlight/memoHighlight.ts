@@ -1,5 +1,5 @@
 import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
-import type { IdentityType, MemoStatus, MemoStorage, Site, } from "@/types/memoType";
+import type { MemoStatus, MemoStorage, Site } from "@/types/memoType";
 import { getSettings, initSettingsCache } from "../cache/settingCache";
 
 const OPACITY_STRING = '29'
