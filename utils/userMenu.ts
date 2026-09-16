@@ -12,59 +12,32 @@ export function initUserMenu() {
         // 휠클릭/Ctrl,Cmd + 클릭은 '새 탭에서 열기' 등 브라우저 기본 동작이니 건들X
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
 
-
         const target = (e.target as HTMLElement)?.closest<HTMLElement>(NICKNAME_SELECTOR);
         if (!target) return;
 
-        const anchor = target.querySelector<HTMLAnchorElement>('a');
+        // 게시물 목록에선 uid 없이 nickname 정보만 출력하므로 게시물 내부에서만 작동
+        const filterEl = target.querySelector<HTMLElement>('a[data-filter]');
+        if (!filterEl) return;
 
-        if (anchor?.href) {
-            e.preventDefault(); // 기본 프로필 이동을 막고 메뉴 오픈
+        const identityData = parseArcaIdentity(filterEl);
+        if (!identityData) return;
 
-            const identityData: identityData | undefined = parseArcaIdentity(anchor)
-            if (!identityData) return;
+        const anchor = filterEl instanceof HTMLAnchorElement ? filterEl : null;
 
-            const rect = anchor.getBoundingClientRect();
+        e.preventDefault();
 
-            requestOpenUserActionMenu({
-                top: rect.bottom + 4,
-                left: rect.left,
-                items: [
-                    {
-                        label: '프로필 이동',
-                        onClick: () => {
-                            window.location.href = anchor.href;
-                        },
-                    },
-                    {
-                        label: '망호 메모',
-                        onClick: () => {
-                            requestOpenMemoModal(identityData);
-                        },
-                    },
-                ],
-            });
-        } else {
+        const rect = filterEl.getBoundingClientRect();
 
-            const span = target.querySelector<HTMLElement>('span');
-            if (!span) return;
-
-            const identityData = parseArcaIdentity(span);
-            if (!identityData) return;
-
-            const rect = span.getBoundingClientRect();
-
-            requestOpenUserActionMenu({
-                top: rect.bottom + 4,
-                left: rect.left,
-                items: [
-                    {
-                        label: '망호 메모',
-                        onClick: () => requestOpenMemoModal(identityData),
-                    },
-                ],
-            });
-        }
+        requestOpenUserActionMenu({
+            top: rect.bottom + 4,
+            left: rect.left,
+            items: [
+                ...(anchor?.href
+                    ? [{ label: '프로필 이동', onClick: () => { window.location.href = anchor.href; } }]
+                    : []),
+                { label: '망호 메모', onClick: () => requestOpenMemoModal(identityData) },
+            ],
+        });
 
     }
 

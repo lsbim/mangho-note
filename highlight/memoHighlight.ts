@@ -36,56 +36,23 @@ function applyMemoToPost(
     boardId: string,
 ) {
     if (!getSettings().highlightEnabled) {
-        if (post.dataset.manghoMemo) {
-            post.style.backgroundColor = "";
-            delete post.dataset.manghoMemo;
-            delete post.dataset.manghoMemoText;
-        }
+        clearHighlight(post);
         return;
     }
 
-    const writer = site === 'dcinside'
-        ? post.querySelector<HTMLElement>(".ub-writer")
-        : post.querySelector<HTMLElement>(".user-info")
-    if (!writer) return;
-
-    let identityType: IdentityType | undefined;
-    let identity: string | undefined;
-
-    if (site === "dcinside") {
-        if (writer.dataset.uid) {
-            identityType = "id";
-            identity = writer.dataset.uid;
-        } else if (writer.dataset.ip) {
-            identityType = "ip";
-            identity = writer.dataset.ip;
-        }
-    } else {
-        const filterEl = writer.querySelector<HTMLElement>('[data-filter]');
-        if (!filterEl) return;
-
-        const identityData = parseArcaIdentity(filterEl);
-
-        identity = identityData?.identity;
-        identityType = identityData?.identityType;
-    }
-
-    if (!identityType || !identity) return;
+    const identityData = getPostIdentity(post, site);
+    if (!identityData) return;
 
     const memo = findMemoByIdentity(
         data,
         site,
         boardId,
-        identityType,
-        identity,
+        identityData.identityType,
+        identityData.identity
     );
 
     if (!memo) {
-        if (post.dataset.manghoMemo) {
-            post.style.backgroundColor = "";
-            delete post.dataset.manghoMemo;
-            delete post.dataset.manghoMemoText;
-        }
+        clearHighlight(post);
         return;
     }
 
@@ -115,12 +82,12 @@ export async function initMemoHighlight() {
         });
     };
 
-    
+
     const stopMemoWatch = memoStorage.watch((newData) => {
         data = newData;
         applyAll();
     });
-    
+
     const stopSettingsWatch = await initSettingsCache(applyAll);
     applyAll();
 
@@ -159,4 +126,11 @@ export async function initMemoHighlight() {
         stopSettingsWatch();
         observer.disconnect();
     };
+}
+
+function clearHighlight(post: HTMLElement) {
+    if (!post.dataset.manghoMemo) return;
+    post.style.backgroundColor = "";
+    delete post.dataset.manghoMemo;
+    delete post.dataset.manghoMemoText;
 }
