@@ -66,65 +66,25 @@ function applyMemoToPost(
 export async function initMemoHighlight() {
     const site = getSite();
     const boardId = getBoardId();
-
     if (!boardId || !site) return;
 
     let data = await memoStorage.getValue();
 
-    const applyAll = () => {
-        const posts = site === 'dcinside'
-            ? document.querySelectorAll<HTMLElement>(".ub-content")
-            : document.querySelectorAll<HTMLElement>(".vrow.column");
+    const applyOne = (post: HTMLElement) => applyMemoToPost(post, data, site, boardId);
 
-
-        posts.forEach((post) => {
-            applyMemoToPost(post, data, site, boardId);
-        });
-    };
-
+    const stopWatchingPosts = onNewPost(applyOne);
 
     const stopMemoWatch = memoStorage.watch((newData) => {
         data = newData;
-        applyAll();
+        reapplyToAll();
     });
 
-    const stopSettingsWatch = await initSettingsCache(applyAll);
-    applyAll();
-
-    // 동적으로 추가되는 게시물 검사(예시: dcrefresher)
-    const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-            mutation.addedNodes.forEach((node) => {
-                if (!(node instanceof HTMLElement)) return;
-
-                if (node.matches(".ub-content") || node.matches(".vrow.column")) {
-                    applyMemoToPost(node, data, site, boardId);
-                }
-
-                if (site === 'dcinside') {
-                    node.querySelectorAll<HTMLElement>(".ub-content")
-                        .forEach((post) => {
-                            applyMemoToPost(post, data, site, boardId);
-                        });
-                } else {
-                    node.querySelectorAll<HTMLElement>(".vrow.column")
-                        .forEach((post) => {
-                            applyMemoToPost(post, data, site, boardId);
-                        });
-                }
-            });
-        });
-    });
-
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-    });
+    const stopSettingsWatch = await initSettingsCache(() => reapplyToAll());
 
     return () => {
+        stopWatchingPosts();
         stopMemoWatch();
         stopSettingsWatch();
-        observer.disconnect();
     };
 }
 

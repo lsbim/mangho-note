@@ -1,3 +1,4 @@
+import type { Site } from "@/types/memoType";
 
 type PostHandler = (post: HTMLElement) => void;
 
@@ -5,24 +6,40 @@ const handlers = new Set<PostHandler>();
 
 let observer: MutationObserver | null = null;
 
+const POST_SELECTOR: Record<Site, string> = {
+    dcinside: '.ub-content',
+    arca: '.vrow.column',
+};
+
+function getPostSelector(): string | null {
+    const site = getSite();
+    return site ? POST_SELECTOR[site] : null;
+}
+
 function runHandlers(post: HTMLElement) {
     handlers.forEach((handler) => handler(post));
 }
 
 function applyToAll() {
-    document.querySelectorAll<HTMLElement>('.ub-content').forEach(runHandlers);
+    const selector = getPostSelector();
+    if (!selector) return;
+
+    document.querySelectorAll<HTMLElement>(selector).forEach(runHandlers);
 }
 
 function ensureObserverStarted() {
     // MutationObserver는 longPress, highlight 등 여러 호출에도 단 한 번만 만들어짐
     if (observer) return;
 
+    const selector = getPostSelector();
+    if (!selector) return;
+
     observer = new MutationObserver((mutations) => {
         mutations.forEach((mutation) => {
             mutation.addedNodes.forEach((node) => {
                 if (!(node instanceof HTMLElement)) return;
-                if (node.matches('.ub-content')) runHandlers(node);
-                node.querySelectorAll<HTMLElement>('.ub-content').forEach(runHandlers);
+                if (node.matches(selector)) runHandlers(node);
+                node.querySelectorAll<HTMLElement>(selector).forEach(runHandlers);
             });
         });
     });
@@ -35,7 +52,11 @@ export function onNewPost(handler: PostHandler): () => void {
     handlers.add(handler);
 
     ensureObserverStarted();
-    document.querySelectorAll<HTMLElement>('.ub-content').forEach(handler);
+
+    const selector = getPostSelector();
+    if (selector) {
+        document.querySelectorAll<HTMLElement>(selector).forEach(handler);
+    }
 
     return () => handlers.delete(handler);
 }
