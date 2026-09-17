@@ -1,5 +1,6 @@
 import MemoList from "./components/MemoList";
 import SettingsTab from "./components/SettingTab";
+import iconUrl from '@/assets/icon.png';
 
 const tabs = [
   { id: 0, label: "메모" },
@@ -13,9 +14,15 @@ function App() {
   return (
     <div className="flex flex-col gap-y-2 items-center justify-center w-180 h-100 p-6 bg-[rgba(177,195,253,0.1)] border border-[rgba(177,195,253,0.9)]">
       <div className="flex-1 flex justify-between w-full px-6 items-center">
-        <span className="font-bold text-[18px]">
-          망호 메모
-        </span>
+        <div className="flex items-center gap-x-3">
+          <img
+            className="w-8 h-8"
+            src={iconUrl}
+          />
+          <span className="font-bold text-[18px]">
+            망호 메모
+          </span>
+        </div>
         <div className="text-zinc-500 font-bold text-[16px] gap-x-4 flex">
           {tabs.map(tabItem => (
             <button
