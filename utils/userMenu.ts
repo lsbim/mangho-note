@@ -13,8 +13,8 @@ export function initUserMenu() {
         const target = (e.target as HTMLElement)?.closest<HTMLElement>(NICKNAME_SELECTOR);
         if (!target) return;
 
-        // 게시물 목록에선 uid 없이 nickname 정보만 출력하므로 게시물 내부에서만 작동
-        const filterEl = target.querySelector<HTMLElement>('a[data-filter]');
+        // 아카라이브: 게시물 목록 - nickname, 게시물 내부 - nickname#uid
+        const filterEl = target.querySelector<HTMLElement>('[data-filter]');
         if (!filterEl) return;
 
         const identityData = getPostIdentity(target, 'arca');
