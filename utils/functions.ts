@@ -32,30 +32,23 @@ export function getPostIdentity(
         const memberInfo = writer?.dataset?.filter
         if (!memberInfo) return null;
 
-        // data-filter='가나다#123'
-        if (memberInfo.includes('#')) {
-            const [, memberCode] = memberInfo.split('#');
+        // data-filter='ㅇㅇ, 218.51'
+        if (memberInfo.includes(',')) {
 
+            const [, memberIp] = memberInfo.split(',')
             return {
-                identity: memberCode ?? memberInfo,
-                identityType: 'id'
+                identity: memberIp ? memberIp.trim() : memberInfo,
+                identityType: 'ip'
             }
         } else {
 
-            // data-filter='ㅇㅇ, 218.51'
-            if (memberInfo.includes(',')) {
+            const filteredNickname = memberInfo.includes('#')
+                ? (memberInfo.split('#')[0] ?? '')
+                : memberInfo
 
-                const [, memberIp] = memberInfo.split(',')
-                return {
-                    identity: memberIp ? memberIp.trim() : memberInfo,
-                    identityType: 'ip'
-                }
-            } else {
-
-                return {
-                    identity: memberInfo,
-                    identityType: 'nickname'
-                }
+            return {
+                identity: filteredNickname,
+                identityType: 'nickname'
             }
         }
     }
