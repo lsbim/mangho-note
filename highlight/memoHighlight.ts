@@ -2,28 +2,31 @@ import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
 import type { MemoStatus, MemoStorage, Site } from "@/types/memoType";
 import { getSettings, initSettingsCache } from "../cache/settingCache";
 
-const OPACITY_STRING = '29'
+// 아카라이브는 열람한 게시물 제목이 연한 회색이 되어 투명도 연하게 설정
+const DC_OPACITY_STRING = '29'
+const ARCA_OPACITY_STRING = '1a'
 
+// 기본은 디시인사이드 기준
 export const MEMO_STATUS_OPTIONS = {
     blue: {
         color: "#0072B2",
-        postBg: "#0072B2" + OPACITY_STRING,
+        postBg: "#0072B2" + DC_OPACITY_STRING,
     },
     teal: {
         color: "#009E73",
-        postBg: "#009E73" + OPACITY_STRING,
+        postBg: "#009E73" + DC_OPACITY_STRING,
     },
     yellow: {
         color: "#f0df2b",
-        postBg: "#f0df2b" + OPACITY_STRING,
+        postBg: "#f0df2b" + DC_OPACITY_STRING,
     },
     orange: {
         color: "#f07e13",
-        postBg: "#f07e13" + OPACITY_STRING,
+        postBg: "#f07e13" + DC_OPACITY_STRING,
     },
     purple: {
         color: "#CC79A7",
-        postBg: "#CC79A7" + OPACITY_STRING,
+        postBg: "#CC79A7" + DC_OPACITY_STRING,
     },
 } as const;
 
@@ -56,7 +59,11 @@ function applyMemoToPost(
         return;
     }
 
-    post.style.backgroundColor = MEMO_STATUS_OPTIONS[memo.status].postBg;
+    const postBgColor = site === 'dcinside'
+        ? DC_OPACITY_STRING
+        : ARCA_OPACITY_STRING;
+
+    post.style.backgroundColor = MEMO_STATUS_OPTIONS[memo.status].color + postBgColor;
     post.dataset.manghoMemo = "true";
     post.dataset.manghoMemoText = memo.gameId
         ? `${memo.gameId}\n${memo.memo}`
