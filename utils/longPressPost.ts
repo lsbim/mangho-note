@@ -39,6 +39,8 @@ function attachLongPress(post: HTMLElement) {
     if (post.dataset.manghoLongPress === 'true') return;
     post.dataset.manghoLongPress = 'true';
 
+    let longPressFired = false;
+
     // 타이머 ID
     let timer: number | null = null;
     const clearTimer = () => {
@@ -49,9 +51,12 @@ function attachLongPress(post: HTMLElement) {
     };
 
     post.addEventListener('pointerdown', () => {
+        longPressFired = false;
+        
         clearTimer();
         timer = window.setTimeout(() => {
             timer = null;
+            longPressFired = true;
             copyGameId(post); // 
         }, LONG_PRESS_MS);
     });
@@ -59,6 +64,12 @@ function attachLongPress(post: HTMLElement) {
     post.addEventListener('pointerup', clearTimer);
     post.addEventListener('pointercancel', clearTimer);
     post.addEventListener('pointerleave', clearTimer);
+    post.addEventListener('click', (e) => {
+        if (longPressFired) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
 }
 
 export function initLongPressGameId() {
