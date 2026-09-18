@@ -17,6 +17,9 @@ const MemoModal = () => {
     const [memoInput, setMemoInput] = useState<string>('');
     const [memoStatus, setMemoStatus] = useState<MemoStatus>("yellow");
 
+    const site = getSite();
+    const boardId = getBoardId();
+
     useEffect(() => {
         triggerOpen = async (params: identityData) => {
             setIdentity(params.identity ?? '');
@@ -25,9 +28,6 @@ const MemoModal = () => {
             setMemoInput('');
             setMemoStatus('yellow');
             setGameId('')
-
-            const site = getSite();
-            const boardId = getBoardId();
 
             console.log(site, boardId)
 
@@ -62,15 +62,13 @@ const MemoModal = () => {
 
     if (!open) return null;
 
-    const boardCategory = getSite() === 'dcinside' ? '갤러리' : '채널';
+    const boardCategory = site === 'dcinside' ? '갤러리' : '채널';
 
     const handleModalClose = () => setOpen(false)
 
     // console.log(identity)
 
     const handleAddMemo = async () => {
-        const site = getSite();
-        const boardId = getBoardId();
 
         const trimmedIdentity = identity.trim();
         const trimmedGameId = gameId.trim();
@@ -126,14 +124,20 @@ const MemoModal = () => {
                         <input
                             max={16}
                             spellCheck={false}
+                            placeholder="대상을 입력하세요."
                             className="focus:outline-none border border-black w-25 py-0.5 px-2"
                             onChange={(e) => setIdentity(e.target.value)}
                             value={identity}
                             onKeyDown={(e) => e.stopPropagation()}
                         />
-                        <span>
+                        <span className="min-w-6">
                             메모
                         </span>
+                        {site === 'arca' && (
+                            <span className="text-[11px] font-normal flex-1 text-gray-600">
+                                닉네임 변경 시 메모가 끊길 수 있습니다.
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="flex flex-col gap-y-1 p-4">
@@ -162,7 +166,7 @@ const MemoModal = () => {
                             게임 아이디
                         </span>
                         <span className="text-[11px] text-gray-600">
-                            복사할 수 있습니다
+                            복사할 수 있습니다.
                         </span>
                     </div>
                     <input
