@@ -54,7 +54,7 @@ const UserActionMenu = () => {
     return (
         <div
             ref={menuRef}
-            className="fixed z-9999 w-35 rounded border border-gray-300 bg-[#f3f3f3] text-[12px] first:border-none"
+            className="absolute z-9999 w-35 rounded border border-gray-300 bg-[#f3f3f3] text-[12px] first:border-none"
             style={{ top: state.top, left: state.left }}
         >
             {state.items.map((item, idx) => (

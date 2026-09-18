@@ -27,8 +27,8 @@ export function initUserMenu() {
         const rect = filterEl.getBoundingClientRect();
 
         requestOpenUserActionMenu({
-            top: rect.bottom + 4,
-            left: rect.left,
+            top: rect.bottom + window.scrollY + 4,
+            left: rect.left + window.scrollX,
             items: [
                 ...(anchor?.href
                     ? [{ label: '프로필 이동', onClick: () => { window.location.href = anchor.href; } }]
