@@ -54,13 +54,13 @@ const UserActionMenu = () => {
     return (
         <div
             ref={menuRef}
-            className="absolute z-9999 w-35 rounded border border-gray-300 bg-[#f3f3f3] text-[12px] first:border-none"
+            className="absolute z-9999 w-35 rounded border border-[#CCC] bg-[#f3f3f3] text-[12px]"
             style={{ top: state.top, left: state.left }}
         >
             {state.items.map((item, idx) => (
                 <a
                     key={idx}
-                    className="relative flex items-center w-full px-2 h-6.75 cursor-pointer text-left hover:underline text-[#333] border-t border-[#CCC]"
+                    className="relative first:border-t-0 flex items-center w-full px-2 h-6.75 cursor-pointer text-left hover:underline text-[#333] border-t border-[#CCC]"
                     onMouseDown={(e) => {
                         e.stopPropagation();
                     }}
