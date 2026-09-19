@@ -90,7 +90,7 @@ const MemoList = () => {
     }
 
     return (
-        <div className="h-full w-full overflow-y-auto relative scrollbar-gutter-stable p-4">
+        <div className="h-full w-full overflow-y-auto relative scrollbar-gutter-stable">
             <table className="w-full border-collapse table-fixed">
                 <colgroup>
                     {COLUMNS.map((col) => (
@@ -101,7 +101,7 @@ const MemoList = () => {
                     {/* 삭제 칸 */}
                     <col className="w-[5%]" />
                 </colgroup>
-                <thead className="sticky top-0 z-10 bg-white border-b">
+                <thead className="sticky top-0 z-10 bg-white/70 backdrop-blur-sm">
                     <tr className="">
                         {COLUMNS.map((col) => {
                             const isActive = sort.key === col.key;

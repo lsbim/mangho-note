@@ -35,7 +35,7 @@ function App() {
           ))}
         </div>
       </div>
-      <div className="h-[85%] w-full bg-white rounded-xl border border-[rgba(177,195,253,0.9)]">
+      <div className="h-[85%] w-full bg-white rounded-xl border border-[rgba(177,195,253,0.9)] p-4 overflow-hidden">
         <div className={tab === 0 ? 'h-full' : 'hidden'}>
           <MemoList />
         </div>

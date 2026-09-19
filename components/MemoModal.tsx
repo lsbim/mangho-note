@@ -29,7 +29,7 @@ const MemoModal = () => {
             setMemoStatus('yellow');
             setGameId('')
 
-            console.log(site, boardId)
+            console.log(`site: ${site}, boardId: ${boardId}`)
 
             if (!params.identity || !boardId || !site) {
                 setOpen(true);

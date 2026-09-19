@@ -5,6 +5,7 @@ import { initMemoHighlight } from "@/highlight/memoHighlight";
 import { initLongPressGameId } from "@/utils/longPressPost";
 import Toast from "@/components/Toast";
 import { initUserMenu } from "@/utils/userMenu";
+import { initRefresh } from "@/refresh/poller";
 
 export default defineContentScript({
   matches: [
@@ -13,11 +14,11 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
-    console.log('[망호메모] content script 진입', location.href);
     initUserDataList();
     initMemoHighlight();
     initLongPressGameId();
     initUserMenu();
+    initRefresh();
 
     const ui = await createShadowRootUi(ctx, {
       name: 'mangho-note',

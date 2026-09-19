@@ -1,0 +1,130 @@
+import { getSettings, initSettingsCache } from '@/cache/settingCache';
+import type { Site } from '@/types/memoType';
+import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
+import { diffPosts, loadPosts } from './refreshLogic';
+import { updatePostList } from './update';
+
+function createRefreshPoller(site: Site) {
+    const adapter: SiteAdapter = SITE_ADAPTERS[site];
+
+    let timer: number | null = null;
+    let refreshing = false;
+    let abortController: AbortController | null = null;
+    let currentPosts: HTMLElement[] = [];
+    let stopSettingsWatch: (() => void) | null = null;
+    let previousEnabled = false;
+    let previousInterval = 0;
+
+    function scheduleNext() {
+        const settings = getSettings();
+
+        if (!settings.siteRefreshEnabled[site]) return;
+
+        timer = window.setTimeout(() => {
+            refresh();
+        }, settings.refreshInterval);
+    }
+
+    async function refresh() {
+        if (refreshing) return;
+
+        refreshing = true;
+        abortController = new AbortController();
+
+        try {
+            const newDocument = await loadPosts(abortController.signal);
+
+            const newPosts = Array.from(
+                newDocument.querySelectorAll<HTMLElement>(adapter.postSelector),
+            );
+
+            const result = diffPosts(currentPosts, newPosts, adapter);
+
+            console.log(newDocument)
+            console.log(newPosts)
+            console.log(result)
+
+            updatePostList(adapter, result);
+
+            currentPosts = newPosts;
+        } catch (error) {
+            if ((error as Error).name !== 'AbortError') {
+                console.error('[망호메모] 새로고침 실패', error);
+            }
+        } finally {
+            refreshing = false;
+            abortController = null;
+            scheduleNext();
+        }
+    }
+
+    async function start() {
+        injectRefreshAnimationStyle();
+        currentPosts = Array.from(
+            document.querySelectorAll<HTMLElement>(adapter.postSelector),
+        );
+
+        stopSettingsWatch = await initSettingsCache((next) => {
+            const enabled = next.siteRefreshEnabled[site];
+            const interval = next.refreshInterval;
+
+            if (enabled !== previousEnabled || interval !== previousInterval) {
+                previousEnabled = enabled;
+                previousInterval = interval;
+                scheduleNext();
+            }
+        });
+
+        previousEnabled = getSettings().siteRefreshEnabled[site];
+        previousInterval = getSettings().refreshInterval;
+
+        scheduleNext();
+    }
+
+    function stop() {
+        if (timer !== null) {
+            window.clearTimeout(timer);
+            timer = null;
+        }
+
+        abortController?.abort();
+        abortController = null;
+
+        stopSettingsWatch?.();
+        stopSettingsWatch = null;
+    }
+
+    return { start, stop };
+}
+
+export function initRefresh() {
+    const site = getSite();
+    if (!site) return;
+
+    const poller = createRefreshPoller(site);
+    poller.start();
+
+    return () => {
+        poller.stop();
+    };
+}
+
+let injected = false;
+
+function injectRefreshAnimationStyle() {
+    if (injected || document.getElementById('mangho-refresh-style')) return;
+    injected = true;
+
+    const style = document.createElement('style');
+    style.id = 'mangho-refresh-style';
+    style.textContent = `
+@keyframes mangho-top-in {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.mangho-new-post {
+    animation: mangho-top-in 0.36s ease-out;
+}
+`;
+    document.head.appendChild(style);
+}

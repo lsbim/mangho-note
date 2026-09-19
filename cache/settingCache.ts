@@ -3,6 +3,8 @@ import { settingsStorage, type Settings } from "@/storage/settingStorage";
 let cachedSettings: Settings = {
     highlightEnabled: true,
     tooltipEnabled: true,
+    refreshInterval: 3000,
+    siteRefreshEnabled: { dcinside: false, arca: false },
 };
 
 export function getSettings(): Settings {

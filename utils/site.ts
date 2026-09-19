@@ -1,3 +1,5 @@
+import type { Site } from "@/types/memoType";
+
 export function getSite() {
     const host = window.location.hostname
     if (host.includes('dcinside.com')) return 'dcinside'
@@ -32,3 +34,33 @@ export function getBoardId(): string {
 
     return ''
 }
+
+export interface SiteAdapter {
+    postSelector: string;
+    getPostId: (post: HTMLElement) => string | null;
+    isPinned?: (post: HTMLElement) => boolean
+}
+
+export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
+    dcinside: {
+        postSelector: '.ub-content',
+
+        getPostId: (post) => {
+            return post.dataset.no ?? null;
+        },
+
+        isPinned: (post) => {
+            const num = post.querySelector('.gall_num')?.textContent?.trim();
+            return !num || num === '-' || Number.isNaN(Number(num));
+        },
+    },
+
+    arca: {
+        postSelector: '.vrow.column',
+
+        getPostId: (post) => {
+            const id = post.querySelector<HTMLElement>('.vcol.col-id span');
+            return id?.textContent?.trim() || null;
+        },
+    },
+};
