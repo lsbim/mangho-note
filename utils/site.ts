@@ -50,8 +50,13 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         },
 
         isPinned: (post) => {
-            const num = post.querySelector('.gall_num')?.textContent?.trim();
-            return !num || num === '-' || Number.isNaN(Number(num));
+            const numText = post.querySelector('.gall_num')?.textContent?.trim();
+            // 광고글인가?
+            const isDash = !numText || numText === '-' || Number.isNaN(Number(numText));
+            // 공지글인가?
+            const isNoticeType = post.dataset.type === 'icon_notice';
+
+            return isDash || isNoticeType;
         },
     },
 
@@ -61,6 +66,15 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         getPostId: (post) => {
             const id = post.querySelector<HTMLElement>('.vcol.col-id span');
             return id?.textContent?.trim() || null;
+        },
+
+        isPinned: (post) => {
+            // 공지글인가?
+            const isNoticeType = post.classList.contains('notice');
+            // 게시물 head가 아닌가
+            const isNotHead = post.classList.contains('head');
+
+            return isNoticeType || isNotHead;
         },
     },
 };
