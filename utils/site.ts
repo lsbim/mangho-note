@@ -43,7 +43,7 @@ export interface SiteAdapter {
 
 export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
     dcinside: {
-        postSelector: '.ub-content',
+        postSelector: '.ub-content.us-post',
 
         getPostId: (post) => {
             return post.dataset.no ?? null;

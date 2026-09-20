@@ -6,14 +6,9 @@ const handlers = new Set<PostHandler>();
 
 let observer: MutationObserver | null = null;
 
-const POST_SELECTOR: Record<Site, string> = {
-    dcinside: '.ub-content',
-    arca: '.vrow.column',
-};
-
 function getPostSelector(): string | null {
     const site = getSite();
-    return site ? POST_SELECTOR[site] : null;
+    return site ? SITE_ADAPTERS[site].postSelector : null;
 }
 
 function runHandlers(post: HTMLElement) {
