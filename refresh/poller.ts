@@ -40,10 +40,6 @@ function createRefreshPoller(site: Site) {
 
             const result = diffPosts(currentPosts, newPosts, adapter);
 
-            console.log(newDocument)
-            console.log(newPosts)
-            console.log(result)
-
             updatePostList(adapter, result);
 
             currentPosts = newPosts;

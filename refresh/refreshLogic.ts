@@ -27,16 +27,27 @@ export function diffPosts(
     newPosts: HTMLElement[],
     adapter: SiteAdapter,
 ): PostDiff {
-    // 기준은 게시물번호
+
+    const oldNormalPosts = oldPosts.filter(
+        (post) => !adapter.isPinned?.(post),
+    );
+
+    const newNormalPosts = newPosts.filter(
+        (post) => !adapter.isPinned?.(post),
+    );
+
+    /* 갱신 기준
+    디시인사이드: 게시물번호
+    아카라이브: URL 패스파라미터 */
     const oldIds = new Set(
-        oldPosts.map(adapter.getPostId).filter((id): id is string => Boolean(id)),
+        oldNormalPosts.map(adapter.getPostId).filter((id): id is string => Boolean(id)),
     );
 
     const newIds = new Set(
-        newPosts.map(adapter.getPostId).filter((id): id is string => Boolean(id)),
+        newNormalPosts.map(adapter.getPostId).filter((id): id is string => Boolean(id)),
     );
 
-    const added = newPosts.filter((post) => {
+    const added = newNormalPosts.filter((post) => {
         const id = adapter.getPostId(post);
         return id !== null && !oldIds.has(id);
     });

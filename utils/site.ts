@@ -64,8 +64,13 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         postSelector: '.vrow.column',
 
         getPostId: (post) => {
-            const id = post.querySelector<HTMLElement>('.vcol.col-id span');
-            return id?.textContent?.trim() || null;
+            const href = post.getAttribute('href');
+            if (!href) return null;
+
+            const [result, _] = href.split('?')
+            if (!result) return null;
+
+            return result;
         },
 
         isPinned: (post) => {
