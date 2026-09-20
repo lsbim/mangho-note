@@ -4,8 +4,9 @@ import type { Site } from '@/types/memoType';
 export interface Settings {
     highlightEnabled: boolean;
     tooltipEnabled: boolean;
-    refreshInterval: number; // ms
+    refreshInterval: number; // 단위: ms
     siteRefreshEnabled: Record<Site, boolean>;
+    onlyManghoCategory: boolean;
 }
 
 const DEFAULT_SETTINGS: Settings = {
@@ -13,6 +14,7 @@ const DEFAULT_SETTINGS: Settings = {
     tooltipEnabled: true,
     refreshInterval: 3000,
     siteRefreshEnabled: { dcinside: false, arca: false },
+    onlyManghoCategory: true,
 };
 
 export const settingsStorage = storage.defineItem<Settings>(
@@ -21,3 +23,4 @@ export const settingsStorage = storage.defineItem<Settings>(
         fallback: DEFAULT_SETTINGS,
     }
 );
+

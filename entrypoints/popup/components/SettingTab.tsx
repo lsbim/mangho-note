@@ -4,10 +4,15 @@ import { useEffect, useState } from 'react';
 import Slider from '../common/Slider';
 import ToggleSwitch from '../common/ToggleSwitch';
 
-const TOGGLE_ITEMS: { key: 'highlightEnabled' | 'tooltipEnabled'; label: string; description: string }[] = [
-    { key: 'highlightEnabled', label: '게시물 배경색 표시', description: '메모가 있는 게시물에 배경색을 표시합니다.' },
-    { key: 'tooltipEnabled', label: '메모 툴팁 표시', description: '게시물에 마우스를 올리면 메모 내용을 보여줍니다.' },
-];
+const TOGGLE_ITEMS: {
+    key: 'highlightEnabled' | 'tooltipEnabled' | 'onlyManghoCategory';
+    label: string;
+    description: string;
+}[] = [
+        { key: 'highlightEnabled', label: '게시물 배경색 표시', description: '메모가 있는 게시물에 배경색을 표시합니다.' },
+        { key: 'onlyManghoCategory', label: '망호 말머리만 배경색 표시', description: '"망호"가 포함된 말머리만 배경색을 표시합니다.' },
+        { key: 'tooltipEnabled', label: '메모 툴팁 표시', description: '게시물에 마우스를 올리면 메모 내용을 보여줍니다.' },
+    ];
 
 const SITE_REFRESH_ITEMS: { key: 'dcinside' | 'arca'; label: string }[] = [
     { key: 'dcinside', label: '디시인사이드' },

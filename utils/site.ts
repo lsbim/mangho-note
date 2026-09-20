@@ -38,7 +38,9 @@ export function getBoardId(): string {
 export interface SiteAdapter {
     postSelector: string;
     getPostId: (post: HTMLElement) => string | null;
-    isPinned?: (post: HTMLElement) => boolean
+    isPinned: (post: HTMLElement) => boolean
+
+    isManghoPost?: (post: HTMLElement) => boolean;
 }
 
 export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
@@ -58,6 +60,13 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
 
             return isDash || isNoticeType;
         },
+
+        isManghoPost: (post) => {
+            const category = post.querySelector('.gall_subject')?.textContent?.trim();
+            if (!category) return false;
+
+            return category.includes('망호');
+        },
     },
 
     arca: {
@@ -67,7 +76,7 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
             const href = post.getAttribute('href');
             if (!href) return null;
 
-            const [result, _] = href.split('?')
+            const [result] = href.split('?')
             if (!result) return null;
 
             return result;
@@ -80,6 +89,13 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
             const isNotHead = post.classList.contains('head');
 
             return isNoticeType || isNotHead;
+        },
+
+        isManghoPost: (post) => {
+            const category = post.querySelector('.badge.text-bg-success')?.textContent?.trim();
+            if (!category) return false;
+
+            return category.includes('망호');
         },
     },
 };

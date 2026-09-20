@@ -5,6 +5,7 @@ let cachedSettings: Settings = {
     tooltipEnabled: true,
     refreshInterval: 3000,
     siteRefreshEnabled: { dcinside: false, arca: false },
+    onlyManghoCategory: true,
 };
 
 export function getSettings(): Settings {
