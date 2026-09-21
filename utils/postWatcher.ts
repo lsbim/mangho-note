@@ -1,7 +1,8 @@
-import { getSettings } from "@/cache/settingCache";
-import type { Site } from "@/types/memoType";
+import { getSettings, watchSettings } from "@/cache/settingCache";
 
 type PostHandler = (post: HTMLElement, isTarget: boolean) => void;
+
+type PostApply = (post: HTMLElement) => void;
 
 const handlers = new Set<PostHandler>();
 
@@ -51,10 +52,21 @@ function ensureObserverStarted() {
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
+
+    watchSettings(applyToAll);
 }
 
-// 새 게시물이 나타날 때마다(기존 게시물 포함, 즉시 1회) handler 실행
-export function onNewPost(handler: PostHandler): () => void {
+/* 
+새 게시물이 나타날 때마다(기존 게시물 포함, 즉시 1회) handler 실행 
+apply: 게시물에 설정을 적용하는 로직
+clear: 설정을 해제하는 로직 
+*/
+export function onNewPost(apply: PostApply, clear?: PostApply): () => void {
+    const handler: PostHandler = (post, isTarget) => {
+        if (isTarget) apply(post);
+        else clear?.(post);
+    };
+
     handlers.add(handler);
 
     ensureObserverStarted();
@@ -65,7 +77,7 @@ export function onNewPost(handler: PostHandler): () => void {
             handler(post, isTargetCategory(post));
         });
     }
-    
+
     return () => handlers.delete(handler);
 }
 

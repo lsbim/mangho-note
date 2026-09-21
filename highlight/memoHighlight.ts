@@ -1,6 +1,6 @@
 import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
 import type { MemoStatus, MemoStorage, Site } from "@/types/memoType";
-import { getSettings, watchSettings } from "../cache/settingCache";
+import { getSettings } from "../cache/settingCache";
 
 // 아카라이브는 열람한 게시물 제목이 연한 회색이 되어 투명도 연하게 설정
 const DC_OPACITY_STRING = '29'
@@ -38,11 +38,6 @@ function applyMemoToPost(
     site: Site,
     boardId: string,
 ) {
-    if (!getSettings().highlightEnabled) {
-        clearHighlight(post);
-        return;
-    }
-
     const identityData = getPostIdentity(post, site);
     if (!identityData) return;
 
@@ -63,7 +58,9 @@ function applyMemoToPost(
         ? DC_OPACITY_STRING
         : ARCA_OPACITY_STRING;
 
-    post.style.backgroundColor = MEMO_STATUS_OPTIONS[memo.status].color + postBgColor;
+    post.style.backgroundColor = getSettings().highlightEnabled
+        ? MEMO_STATUS_OPTIONS[memo.status].color + postBgColor
+        : "";
     post.dataset.manghoMemo = "true";
     post.dataset.manghoMemoText = memo.gameId
         ? `${memo.gameId}\n${memo.memo}`
@@ -77,27 +74,18 @@ export async function initMemoHighlight() {
 
     let data = await memoStorage.getValue();
 
-    const applyOne = (post: HTMLElement, isTarget: boolean) => {
-        if (!isTarget) {
-            clearHighlight(post);
-            return;
-        }
-        applyMemoToPost(post, data, site, boardId);
-    };
+    const applyOne = (post: HTMLElement) => applyMemoToPost(post, data, site, boardId);
 
-    const stopWatchingPosts = onNewPost(applyOne);
+    const stopWatchingPosts = onNewPost(applyOne, clearHighlight);
 
     const stopMemoWatch = memoStorage.watch((newData) => {
         data = newData;
         reapplyToAll();
     });
 
-    const stopSettingsWatch = watchSettings(() => reapplyToAll());
-
     return () => {
         stopWatchingPosts();
         stopMemoWatch();
-        stopSettingsWatch();
     };
 }
 

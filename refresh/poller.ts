@@ -35,7 +35,8 @@ function createRefreshPoller(site: Site) {
         if (refreshing) return;
 
         refreshing = true;
-        abortController = new AbortController();
+        const controller = new AbortController();
+        abortController = controller;
 
         try {
             const newDocument = await loadPosts(abortController.signal);
@@ -56,7 +57,7 @@ function createRefreshPoller(site: Site) {
         } finally {
             refreshing = false;
             abortController = null;
-            scheduleNext();
+            if (!controller.signal.aborted) scheduleNext();
         }
     }
 

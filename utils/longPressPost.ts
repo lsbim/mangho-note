@@ -35,8 +35,9 @@ async function copyGameId(post: HTMLElement) {
     }
 }
 
-function attachLongPress(post: HTMLElement, isTarget: boolean) {
-    post.dataset.manghoLongPressEnabled = String(isTarget);
+// 게시물에 dataset과 이벤트리스너를 추가함
+function attachLongPress(post: HTMLElement) {
+    post.dataset.manghoLongPressEnabled = 'true';
 
     if (post.dataset.manghoLongPress === 'true') return;
     post.dataset.manghoLongPress = 'true';
@@ -62,7 +63,7 @@ function attachLongPress(post: HTMLElement, isTarget: boolean) {
         clearTimer();
         timer = window.setTimeout(() => {
             timer = null;
-            
+
             if (post.dataset.manghoLongPressEnabled !== 'true') {
                 return;
             }
@@ -83,6 +84,10 @@ function attachLongPress(post: HTMLElement, isTarget: boolean) {
     });
 }
 
+function disableLongPress(post: HTMLElement) {
+    post.dataset.manghoLongPressEnabled = 'false';
+}
+
 export function initLongPressGameId() {
-    return onNewPost(attachLongPress);
+    return onNewPost(attachLongPress, disableLongPress);
 }
