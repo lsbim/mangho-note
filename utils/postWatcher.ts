@@ -1,6 +1,7 @@
 import { getSettings } from "@/cache/settingCache";
+import type { Site } from "@/types/memoType";
 
-type PostHandler = (post: HTMLElement) => void;
+type PostHandler = (post: HTMLElement, isTarget: boolean) => void;
 
 const handlers = new Set<PostHandler>();
 
@@ -11,9 +12,8 @@ function getPostSelector(): string | null {
     return site ? SITE_ADAPTERS[site].postSelector : null;
 }
 
-function hasManghoCategory(post: HTMLElement): boolean {
-    console.log(getSettings().onlyManghoCategory)
-    if (!getSettings().onlyManghoCategory) return false;
+function isTargetCategory(post: HTMLElement): boolean {
+    if (!getSettings().onlyManghoCategory) return true;
 
     const site = getSite();
     if (!site) return false;
@@ -22,9 +22,8 @@ function hasManghoCategory(post: HTMLElement): boolean {
 }
 
 function runHandlers(post: HTMLElement) {
-    if (!hasManghoCategory(post)) return;
-    handlers.forEach((handler) => handler(post));
-
+    const isTarget = isTargetCategory(post);
+    handlers.forEach((handler) => handler(post, isTarget));
 }
 
 function applyToAll() {
@@ -63,10 +62,10 @@ export function onNewPost(handler: PostHandler): () => void {
     const selector = getPostSelector();
     if (selector) {
         document.querySelectorAll<HTMLElement>(selector).forEach((post) => {
-            if (hasManghoCategory(post)) handler(post);
+            handler(post, isTargetCategory(post));
         });
     }
-
+    
     return () => handlers.delete(handler);
 }
 

@@ -6,6 +6,7 @@ import { initLongPressGameId } from "@/utils/longPressPost";
 import Toast from "@/components/Toast";
 import { initUserMenu } from "@/utils/userMenu";
 import { initRefresh } from "@/refresh/poller";
+import { loadSettingsCache } from "@/cache/settingCache";
 
 export default defineContentScript({
   matches: [
@@ -14,6 +15,8 @@ export default defineContentScript({
   ],
   cssInjectionMode: 'ui',
   async main(ctx) {
+    await loadSettingsCache();
+    
     initUserDataList();
     initMemoHighlight();
     initLongPressGameId();

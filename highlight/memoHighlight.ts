@@ -1,6 +1,6 @@
 import { findMemoByIdentity, memoStorage } from "@/storage/memoStorage";
 import type { MemoStatus, MemoStorage, Site } from "@/types/memoType";
-import { getSettings, initSettingsCache } from "../cache/settingCache";
+import { getSettings, watchSettings } from "../cache/settingCache";
 
 // 아카라이브는 열람한 게시물 제목이 연한 회색이 되어 투명도 연하게 설정
 const DC_OPACITY_STRING = '29'
@@ -77,7 +77,13 @@ export async function initMemoHighlight() {
 
     let data = await memoStorage.getValue();
 
-    const applyOne = (post: HTMLElement) => applyMemoToPost(post, data, site, boardId);
+    const applyOne = (post: HTMLElement, isTarget: boolean) => {
+        if (!isTarget) {
+            clearHighlight(post);
+            return;
+        }
+        applyMemoToPost(post, data, site, boardId);
+    };
 
     const stopWatchingPosts = onNewPost(applyOne);
 
@@ -86,7 +92,7 @@ export async function initMemoHighlight() {
         reapplyToAll();
     });
 
-    const stopSettingsWatch = await initSettingsCache(() => reapplyToAll());
+    const stopSettingsWatch = watchSettings(() => reapplyToAll());
 
     return () => {
         stopWatchingPosts();

@@ -1,4 +1,4 @@
-import { getSettings, initSettingsCache } from '@/cache/settingCache';
+import { getSettings, watchSettings } from '@/cache/settingCache';
 import type { Site } from '@/types/memoType';
 import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
 import { diffPosts, loadPosts } from './refreshLogic';
@@ -60,10 +60,9 @@ function createRefreshPoller(site: Site) {
             document.querySelectorAll<HTMLElement>(adapter.postSelector),
         );
 
-        stopSettingsWatch = await initSettingsCache((next) => {
+        stopSettingsWatch = watchSettings((next) => {
             const enabled = next.siteRefreshEnabled[site];
             const interval = next.refreshInterval;
-
             if (enabled !== previousEnabled || interval !== previousInterval) {
                 previousEnabled = enabled;
                 previousInterval = interval;
@@ -73,7 +72,6 @@ function createRefreshPoller(site: Site) {
 
         previousEnabled = getSettings().siteRefreshEnabled[site];
         previousInterval = getSettings().refreshInterval;
-
         scheduleNext();
     }
 

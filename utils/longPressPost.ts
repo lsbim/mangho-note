@@ -35,7 +35,9 @@ async function copyGameId(post: HTMLElement) {
     }
 }
 
-function attachLongPress(post: HTMLElement) {
+function attachLongPress(post: HTMLElement, isTarget: boolean) {
+    post.dataset.manghoLongPressEnabled = String(isTarget);
+
     if (post.dataset.manghoLongPress === 'true') return;
     post.dataset.manghoLongPress = 'true';
 
@@ -51,11 +53,20 @@ function attachLongPress(post: HTMLElement) {
     };
 
     post.addEventListener('pointerdown', () => {
+        if (post.dataset.manghoLongPressEnabled !== 'true') {
+            return;
+        }
+
         longPressFired = false;
-        
+
         clearTimer();
         timer = window.setTimeout(() => {
             timer = null;
+            
+            if (post.dataset.manghoLongPressEnabled !== 'true') {
+                return;
+            }
+
             longPressFired = true;
             copyGameId(post); // 
         }, LONG_PRESS_MS);

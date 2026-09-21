@@ -8,17 +8,24 @@ let cachedSettings: Settings = {
     onlyManghoCategory: true,
 };
 
+let loadPromise: Promise<void> | null = null;
+
 export function getSettings(): Settings {
     return cachedSettings;
 }
 
-export async function initSettingsCache(onChange?: (settings: Settings) => void) {
-    cachedSettings = await settingsStorage.getValue(); // 최초 1회만 storage 접근
+export function loadSettingsCache(): Promise<void> {
+    if (!loadPromise) {
+        loadPromise = settingsStorage.getValue().then((value) => {
+            cachedSettings = value;
+        });
+    }
+    return loadPromise;
+}
 
-    const unwatch = settingsStorage.watch((next) => {
+export function watchSettings(onChange?: (settings: Settings) => void): () => void {
+    return settingsStorage.watch((next) => {
         cachedSettings = next;
         onChange?.(next);
     });
-
-    return unwatch;
 }
