@@ -16,11 +16,17 @@ function createRefreshPoller(site: Site) {
     let previousInterval = 0;
 
     function scheduleNext() {
+        if (timer !== null) {
+            window.clearTimeout(timer);
+            timer = null;
+        }
+
         const settings = getSettings();
 
         if (!settings.siteRefreshEnabled[site]) return;
 
         timer = window.setTimeout(() => {
+            timer = null;
             refresh();
         }, settings.refreshInterval);
     }
