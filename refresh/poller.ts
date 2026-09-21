@@ -25,10 +25,14 @@ function createRefreshPoller(site: Site) {
 
         if (!settings.siteRefreshEnabled[site]) return;
 
+        const randomDelay = Math.floor(Math.random() * 1300) + 200;
+
+        const delay = settings.refreshInterval + randomDelay;
+
         timer = window.setTimeout(() => {
             timer = null;
             refresh();
-        }, settings.refreshInterval);
+        }, delay);
     }
 
     async function refresh() {
