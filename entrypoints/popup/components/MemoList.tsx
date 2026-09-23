@@ -92,8 +92,8 @@ const MemoList = () => {
 
     return (
         <div className="h-full w-full">
-            <div className="flex justify-between mb-2">
-                <div className="flex gap-x-2">
+            <div className="flex justify-between mb-2 items-center">
+                <div className="flex gap-x-2 items-center">
                     <button
                         onClick={exportMemoBackup}
                         className="rounded border border-zinc-400 px-2 py-1 hover:border-[rgb(177,195,253)] hover:bg-[rgba(177,195,253,0.15)] cursor-pointer flex items-center"
@@ -122,6 +122,9 @@ const MemoList = () => {
                         가져오기
                     </label>
                 </div>
+                <span className="mr-2">
+                    {sortedList?.length}명
+                </span>
             </div>
             <div className="h-[85%] w-full overflow-y-auto relative scrollbar-gutter-stable">
                 <table className="w-full border-collapse table-fixed">
