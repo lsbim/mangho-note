@@ -137,7 +137,7 @@ const MemoList = () => {
                         {/* 삭제 칸 */}
                         <col className="w-[5%]" />
                     </colgroup>
-                    <thead className="sticky top-0 z-10 bg-white/70 backdrop-blur-sm">
+                    <thead className="sticky top-0 z-10 bg-white">
                         <tr className="">
                             {COLUMNS.map((col) => {
                                 const isActive = sort.key === col.key;
