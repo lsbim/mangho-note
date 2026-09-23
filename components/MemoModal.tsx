@@ -118,14 +118,15 @@ const MemoModal = () => {
         >
             <div
                 className="bg-white w-100 text-[12px] flex flex-col gap-y-1 relative pb-16 shadow-lg border border-[#666]"
-                onClick={(e) => e.stopPropagation()}>
+                onClick={(e) => e.stopPropagation()}
+            >
                 <div className="px-4 py-1.5 font-bold text-[13px] border-b border-[#666]">
                     <div className="flex gap-x-2 items-center">
                         <input
                             max={16}
                             spellCheck={false}
                             placeholder="대상을 입력하세요."
-                            className="focus:outline-none border border-black w-25 py-0.5 px-2"
+                            className="outline-none border border-gray-300 rounded-sm w-25 py-0.5 px-2"
                             onChange={(e) => setIdentity(e.target.value)}
                             value={identity}
                             onKeyDown={(e) => e.stopPropagation()}
@@ -181,13 +182,13 @@ const MemoModal = () => {
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
                     <button
-                        className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-90"
+                        className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-110"
                         onClick={handleAddMemo}
                     >
                         등록
                     </button>
                     <button
-                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-90"
+                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-110"
                         onClick={handleModalClose}>
                         닫기
                     </button>
