@@ -1,12 +1,6 @@
-import { settingsStorage, type Settings } from "@/storage/settingStorage";
+import { DEFAULT_SETTINGS, settingsStorage, type Settings } from "@/storage/settingStorage";
 
-let cachedSettings: Settings = {
-    highlightEnabled: true,
-    tooltipEnabled: true,
-    refreshInterval: 3000,
-    siteRefreshEnabled: { dcinside: false, arca: false },
-    onlyManghoCategory: true,
-};
+let cachedSettings: Settings = DEFAULT_SETTINGS;
 
 let loadPromise: Promise<void> | null = null;
 
