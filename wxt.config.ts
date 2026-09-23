@@ -12,5 +12,7 @@ export default defineConfig({
   }),
   manifest: {
     permissions: ["storage"],
+    name: '망호 노트',
+    description: '쾌적한 망호 탑승 도우미',
   },
 });
