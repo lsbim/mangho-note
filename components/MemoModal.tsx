@@ -96,6 +96,10 @@ const MemoModal = () => {
             memo: trimmedMemo,
             gameId: trimmedGameId,
             status: memoStatus,
+        }).then(() => {
+            showToast(`${gameId} 메모가 등록되었습니다.`, 'success')
+        }).catch(() => {
+            showToast(`${gameId} 메모 등록에 실패했습니다.`, 'error')
         });
 
         setOpen(false);
