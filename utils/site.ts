@@ -37,6 +37,7 @@ export function getBoardId(): string {
 
 export interface SiteAdapter {
     postSelector: string;
+    commentSelector: string;
     getPostId: (post: HTMLElement) => string | null;
     isPinned: (post: HTMLElement) => boolean
 
@@ -46,6 +47,7 @@ export interface SiteAdapter {
 export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
     dcinside: {
         postSelector: '.ub-content.us-post',
+        commentSelector: '.comment_box .ub-content',
 
         getPostId: (post) => {
             return post.dataset.no ?? null;
@@ -71,6 +73,7 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
 
     arca: {
         postSelector: '.vrow.column',
+        commentSelector: '.info-row.clearfix',
 
         getPostId: (post) => {
             const href = post.getAttribute('href');

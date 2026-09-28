@@ -1,6 +1,6 @@
 import { showToast } from '@/components/Toast';
 import { findMemoByIdentity, memoStorage } from '@/storage/memoStorage';
-import { onNewPost } from '@/utils/postWatcher';
+import { onNewComment, onNewPost } from '@/utils/postWatcher';
 import { getBoardId, getSite } from '@/utils/site';
 
 const LONG_PRESS_MS = 1000;
@@ -89,5 +89,11 @@ function disableLongPress(post: HTMLElement) {
 }
 
 export function initLongPressGameId() {
-    return onNewPost(attachLongPress, disableLongPress);
+    const stopPosts = onNewPost(attachLongPress, disableLongPress);
+    const stopComments = onNewComment(attachLongPress, disableLongPress);
+    
+    return () => {
+        stopPosts();
+        stopComments();
+    };
 }
