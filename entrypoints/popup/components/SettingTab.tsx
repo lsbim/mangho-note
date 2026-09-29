@@ -82,7 +82,7 @@ const SettingsTab = () => {
                             value={settings.refreshInterval}
                             min={1500}
                             max={15000}
-                            step={1}
+                            step={100}
                             typeText="ms"
                             onChange={(ms) => handleIntervalChange(ms)}
                             disabled={!anyRefreshEnabled}
