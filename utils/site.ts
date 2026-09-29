@@ -46,7 +46,7 @@ export interface SiteAdapter {
 
 export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
     dcinside: {
-        postSelector: '.ub-content.us-post',
+        postSelector: '.gall_list  .ub-content',
         commentSelector: '.comment_box .ub-content',
 
         getPostId: (post) => {

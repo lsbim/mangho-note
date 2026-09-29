@@ -36,9 +36,11 @@ export function diffPosts(
         (post) => !adapter.isPinned?.(post),
     );
 
-    /* 갱신 기준
+    /*
+    갱신 기준
     디시인사이드: 게시물번호
-    아카라이브: URL 패스파라미터 */
+    아카라이브: URL 패스파라미터 
+    */
     const oldIds = new Set(
         oldNormalPosts.map(adapter.getPostId).filter((id): id is string => Boolean(id)),
     );

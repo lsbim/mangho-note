@@ -25,7 +25,7 @@ function createRefreshPoller(site: Site) {
 
         if (!settings.siteRefreshEnabled[site]) return;
 
-        const randomDelay = Math.floor(Math.random() * 1300) + 200;
+        const randomDelay = Math.floor(Math.random() * 1300) + 200; // 200~1500ms 랜덤 딜레이
 
         const delay = settings.refreshInterval + randomDelay;
 
