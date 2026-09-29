@@ -5,7 +5,11 @@ import { onNewComment } from "@/utils/postWatcher";
 
 // 아카라이브는 열람한 게시물 제목이 연한 회색이 되어 투명도 연하게 설정
 const DC_OPACITY_STRING = '29'
-const ARCA_OPACITY_STRING = '1a'
+const ARCA_OPACITY_RATIO = 0.625;
+
+function toHexAlpha(percent: number): string {
+    return Math.round((percent / 100) * 255).toString(16).padStart(2, '0');
+}
 
 // 기본은 디시인사이드 기준
 export const MEMO_STATUS_OPTIONS = {
@@ -55,12 +59,13 @@ function applyMemoToPost(
         return;
     }
 
-    const postBgColor = site === 'dcinside'
-        ? DC_OPACITY_STRING
-        : ARCA_OPACITY_STRING;
+    const { highlightEnabled, highlightOpacity } = getSettings();
+    const percent = site === 'dcinside'
+        ? highlightOpacity
+        : highlightOpacity * ARCA_OPACITY_RATIO;
 
-    post.style.backgroundColor = getSettings().highlightEnabled
-        ? MEMO_STATUS_OPTIONS[memo.status].color + postBgColor
+    post.style.backgroundColor = highlightEnabled
+        ? MEMO_STATUS_OPTIONS[memo.status].color + toHexAlpha(percent)
         : "";
     post.dataset.manghoMemo = "true";
     post.dataset.manghoMemoText = memo.gameId

@@ -92,7 +92,7 @@ const MemoList = () => {
 
     return (
         <div className="h-full w-full">
-            <div className="flex justify-between mb-2 items-center">
+            <div className="flex gap-x-3 mb-2 items-center">
                 <div className="flex gap-x-2 items-center">
                     <button
                         onClick={exportMemoBackup}

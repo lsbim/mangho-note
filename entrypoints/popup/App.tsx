@@ -13,8 +13,8 @@ function App() {
 
   return (
     <div className="flex flex-col gap-y-2 items-center justify-center w-180 h-100 p-6 bg-[rgba(177,195,253,0.1)] border border-[rgba(177,195,253,0.9)]">
-      <div className="flex-1 flex justify-between w-full px-6 items-center">
-        <div className="flex items-center gap-x-3">
+      <div className="flex-1 flex justify-between w-full pl-2 pr-4 items-center">
+        <div className="flex items-center gap-x-2">
           <img
             className="w-8 h-8"
             src={iconUrl}

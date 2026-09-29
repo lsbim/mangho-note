@@ -5,11 +5,10 @@ import Slider from '../common/Slider';
 import ToggleSwitch from '../common/ToggleSwitch';
 
 const TOGGLE_ITEMS: {
-    key: 'highlightEnabled' | 'tooltipEnabled' | 'onlyManghoCategory';
+    key: 'tooltipEnabled' | 'onlyManghoCategory';
     label: string;
     description: string;
 }[] = [
-        { key: 'highlightEnabled', label: '게시물 배경색 표시', description: '메모가 있는 게시물에 배경색을 표시합니다.' },
         { key: 'onlyManghoCategory', label: '망호 말머리만 배경색 표시', description: '"망호"가 포함된 말머리만 배경색을 표시합니다.' },
         { key: 'tooltipEnabled', label: '메모 툴팁 표시', description: '게시물에 마우스를 올리면 메모 내용을 보여줍니다.' },
     ];
@@ -52,15 +51,48 @@ const SettingsTab = () => {
         await settingsStorage.setValue(next);
     };
 
+    const handleOpacityChange = async (value: number) => {
+        const next = { ...settings, highlightOpacity: value };
+        setSettings(next);
+        await settingsStorage.setValue(next);
+    };
+
     const anyRefreshEnabled = settings.siteRefreshEnabled.dcinside || settings.siteRefreshEnabled.arca;
 
     return (
-        <div className="flex flex-col gap-y-5 p-4 w-full h-full overflow-y-auto">
+        <div className="flex flex-col gap-y-6 p-2 w-full h-full overflow-y-auto">
+            <div className="flex flex-col gap-y-3">
+                <div className="flex items-center justify-between gap-x-4">
+                    <div>
+                        <div className="text-[16px]">게시물 배경색 표시</div>
+                        <div className="text-[12px] text-zinc-500">메모가 있는 게시물에 배경색을 표시합니다.</div>
+                    </div>
+                    <ToggleSwitch
+                        checked={settings.highlightEnabled}
+                        onToggle={() => handleToggle('highlightEnabled')}
+                    />
+                </div>
+
+                <div className={`flex items-center justify-between gap-x-4 pl-1 ${!settings.highlightEnabled ? 'opacity-50' : ''}`}>
+                    <span className="text-[13px] text-zinc-900">배경색 투명도</span>
+                    <div className="w-[40%]">
+                        <Slider
+                            value={settings.highlightOpacity}
+                            min={5}
+                            max={50}
+                            step={1}
+                            typeText="%"
+                            onChange={handleOpacityChange}
+                            disabled={!settings.highlightEnabled}
+                        />
+                    </div>
+                </div>
+            </div>
             {TOGGLE_ITEMS.map((item) => (
                 <div key={item.key} className="flex items-center justify-between gap-x-4">
                     <div>
                         <div className="text-[16px]">{item.label}</div>
-                        <div className="text-[12px] text-gray-500">{item.description}</div>
+                        <div className="text-[12px] text-zinc-500">{item.description}</div>
                     </div>
                     <ToggleSwitch
                         checked={settings[item.key]}
@@ -72,11 +104,11 @@ const SettingsTab = () => {
             <div className="flex flex-col gap-y-3">
                 <div>
                     <div className="text-[16px]">자동 새로고침</div>
-                    <div className="text-[12px] text-gray-500">자동으로 새로고침 합니다.</div>
+                    <div className="text-[12px] text-zinc-500">자동으로 새로고침 합니다.</div>
                 </div>
 
                 <div className={`flex items-center justify-between gap-x-4 pl-1 ${!anyRefreshEnabled ? 'opacity-50' : ''}`}>
-                    <span className="text-[13px] text-gray-600">새로고침 주기</span>
+                    <span className="text-[13px] text-zinc-900">새로고침 주기</span>
                     <div className="w-[40%]">
                         <Slider
                             value={settings.refreshInterval}
@@ -92,7 +124,7 @@ const SettingsTab = () => {
 
                 {SITE_REFRESH_ITEMS.map((item) => (
                     <div key={item.key} className="flex items-center justify-between gap-x-4 pl-1">
-                        <span className="text-[13px] text-gray-600">{item.label}</span>
+                        <span className="text-[13px] text-zinc-900">{item.label}</span>
                         <ToggleSwitch
                             checked={settings.siteRefreshEnabled[item.key]}
                             onToggle={() => handleSiteRefreshToggle(item.key)}

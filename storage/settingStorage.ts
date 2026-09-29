@@ -7,6 +7,7 @@ export interface Settings {
     refreshInterval: number; // 단위: ms
     siteRefreshEnabled: Record<Site, boolean>;
     onlyManghoCategory: boolean;
+    highlightOpacity: number; // 단위: %
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -15,6 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
     refreshInterval: 3000,
     siteRefreshEnabled: { dcinside: false, arca: false },
     onlyManghoCategory: false,
+    highlightOpacity: 16,
 };
 
 export const settingsStorage = storage.defineItem<Settings>(
