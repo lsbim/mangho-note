@@ -21,6 +21,10 @@ export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
     // 신규 게시물 없으면 종료
     if (diff.newPosts.length === 0) return;
 
+    const remainingPosts = Array.from(
+        document.querySelectorAll<HTMLElement>(adapter.postSelector),
+    );
+
     // 공지, 광고를 제외한 일반 게시물 찾기
     const firstNormalPost = Array.from(
         document.querySelectorAll<HTMLElement>(adapter.postSelector),
@@ -29,9 +33,17 @@ export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
     if (firstNormalPost) {
         diff.newPosts.forEach((post) => parent.insertBefore(post, firstNormalPost));
     } else {
-        [...diff.newPosts].reverse().forEach((post) => parent.prepend(post));
-    }
+        // 일반 게시물이 전부 페이지 밖으로 밀려나 삭제된 경우, 남은 pinned 뒤에 이어붙임
+        const lastPinned = [...remainingPosts].reverse().find((post) => adapter.isPinned?.(post) ?? false);
+        const anchor = lastPinned?.nextElementSibling ?? null;
 
+        if (anchor) {
+            diff.newPosts.forEach((post) => parent.insertBefore(post, anchor));
+        } else {
+            diff.newPosts.forEach((post) => parent.appendChild(post));
+        }
+    }
+    
     animateNewPosts(diff.newPosts);
     arcaNewPostTimes(diff.newPosts)
 }
