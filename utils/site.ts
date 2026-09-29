@@ -49,16 +49,22 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         postSelector: '.gall_list  .ub-content',
         commentSelector: '.comment_box .ub-content',
 
-        getPostId: (post) => {
-            return post.dataset.no ?? null;
+        getPostId: (post) => { // 게시물목록 페이지 ?? 게시물페이지 하단목록 ?? null
+            return post.dataset.no ?? post.querySelector('.gall_num')?.textContent?.trim() ?? null;
         },
 
         isPinned: (post) => {
-            const numText = post.querySelector('.gall_num')?.textContent?.trim();
+            const numEl = post.querySelector('.gall_num');
+            // 공지글인가?
+            const isNoticeType =
+                post.dataset.type === 'icon_notice' || // 게시물목록
+                post.querySelector('.icon_notice') !== null; // 하단목록
+
+            if (!numEl) return isNoticeType;
+
+            const numText = numEl.textContent?.trim();
             // 광고글인가?
             const isDash = !numText || numText === '-' || Number.isNaN(Number(numText));
-            // 공지글인가?
-            const isNoticeType = post.dataset.type === 'icon_notice';
 
             return isDash || isNoticeType;
         },
