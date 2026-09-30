@@ -1,7 +1,7 @@
 
 interface ToggleSwitchProps {
     checked: boolean;
-    onToggle: () => void;
+    onToggle?: () => void;
 }
 
 const ToggleSwitch = ({ checked, onToggle }: ToggleSwitchProps) => {

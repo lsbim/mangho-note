@@ -59,21 +59,26 @@ const SettingsTab = () => {
 
     const anyRefreshEnabled = settings.siteRefreshEnabled.dcinside || settings.siteRefreshEnabled.arca;
 
+    /* 
+    메인 셋팅: p-4
+    셋팅 하위 메뉴: pl-5 p-3
+    */
     return (
-        <div className="flex flex-col gap-y-6 p-2 w-full h-full overflow-y-auto">
-            <div className="flex flex-col gap-y-3">
-                <div className="flex items-center justify-between gap-x-4">
+        <div className="flex flex-col w-full h-full overflow-y-auto">
+            <div className="flex flex-col">
+                <div
+                    onClick={() => handleToggle('highlightEnabled')}
+                    className="flex items-center justify-between gap-x-4 hover:bg-zinc-100 p-4 cursor-pointer">
                     <div>
                         <div className="text-[16px]">게시물 배경색 표시</div>
                         <div className="text-[12px] text-zinc-500">메모가 있는 게시물에 배경색을 표시합니다.</div>
                     </div>
                     <ToggleSwitch
                         checked={settings.highlightEnabled}
-                        onToggle={() => handleToggle('highlightEnabled')}
                     />
                 </div>
 
-                <div className={`flex items-center justify-between gap-x-4 pl-1 ${!settings.highlightEnabled ? 'opacity-50' : ''}`}>
+                <div className={`flex items-center justify-between gap-x-4 pl-5 p-3 ${!settings.highlightEnabled ? 'opacity-50' : ''}`}>
                     <span className="text-[13px] text-zinc-900">배경색 투명도</span>
                     <div className="w-[40%]">
                         <Slider
@@ -89,25 +94,27 @@ const SettingsTab = () => {
                 </div>
             </div>
             {TOGGLE_ITEMS.map((item) => (
-                <div key={item.key} className="flex items-center justify-between gap-x-4">
+                <div
+                    key={item.key}
+                    onClick={() => handleToggle(item.key)}
+                    className="flex items-center justify-between gap-x-4 hover:bg-zinc-100 p-4 cursor-pointer">
                     <div>
                         <div className="text-[16px]">{item.label}</div>
                         <div className="text-[12px] text-zinc-500">{item.description}</div>
                     </div>
                     <ToggleSwitch
                         checked={settings[item.key]}
-                        onToggle={() => handleToggle(item.key)}
                     />
                 </div>
             ))}
 
-            <div className="flex flex-col gap-y-3">
-                <div>
+            <div className="flex flex-col">
+                <div className="p-4">
                     <div className="text-[16px]">자동 새로고침</div>
                     <div className="text-[12px] text-zinc-500">자동으로 새로고침 합니다.</div>
                 </div>
 
-                <div className={`flex items-center justify-between gap-x-4 pl-1 ${!anyRefreshEnabled ? 'opacity-50' : ''}`}>
+                <div className={`flex items-center justify-between gap-x-4 pl-5 p-3 ${!anyRefreshEnabled ? 'opacity-50' : ''}`}>
                     <span className="text-[13px] text-zinc-900">새로고침 주기</span>
                     <div className="w-[40%]">
                         <Slider
@@ -123,11 +130,13 @@ const SettingsTab = () => {
                 </div>
 
                 {SITE_REFRESH_ITEMS.map((item) => (
-                    <div key={item.key} className="flex items-center justify-between gap-x-4 pl-1">
+                    <div
+                        key={item.key}
+                        onClick={() => handleSiteRefreshToggle(item.key)}
+                        className="flex items-center justify-between gap-x-4 hover:bg-zinc-100 pl-5 p-3 cursor-pointer">
                         <span className="text-[13px] text-zinc-900">{item.label}</span>
                         <ToggleSwitch
                             checked={settings.siteRefreshEnabled[item.key]}
-                            onToggle={() => handleSiteRefreshToggle(item.key)}
                         />
                     </div>
                 ))}
