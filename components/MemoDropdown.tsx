@@ -12,11 +12,26 @@ const MemoDropdown = ({
   onChange,
 }: MemoDropdownProps) => {
   const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const current = MEMO_STATUS_OPTIONS[value];
 
+  useEffect(() => {
+    if (!open) return;
+
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (!rootRef.current) return;
+      if (!e.composedPath().includes(rootRef.current)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [open]);
+
   return (
-    <div className="relative w-25 h-full">
+    <div ref={rootRef} className="relative w-25 h-full">
       <button
         type="button"
         className="flex overflow-hidden relative w-full h-full items-center justify-between rounded-sm bg-white cursor-pointer outline-none pl-2 pr-1"
