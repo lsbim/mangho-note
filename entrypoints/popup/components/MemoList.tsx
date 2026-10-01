@@ -1,4 +1,4 @@
-import { applyMemoBackup, exportMemoBackup, parseMemoBackup, type ParsedBackup } from '@/backup/backup';
+import { applyMemoBackup, exportMemoBackup, mergeMemoBackup, parseMemoBackup, type ParsedBackup } from '@/backup/backup';
 import { MEMO_STATUS_OPTIONS, STATUS_ORDER } from '@/highlight/memoHighlight';
 import { deleteMemo, memoStorage } from '@/storage/memoStorage';
 import type { IdentityType, MemoStatus, MemoStorage, Site } from '@/types/memoType';
@@ -154,7 +154,7 @@ const MemoList = () => {
                                             <span>{col.label}</span>
                                             {isActive && (
                                                 <span
-                                                    className={`text-[8px] transition duration-200 ${sort.direction === 'asc' ? '' : 'rotate-180'}`}>
+                                                    className={`text-[8px] transition-transform duration-200 ${sort.direction === 'asc' ? '' : 'rotate-180'}`}>
                                                     ▲
                                                 </span>
                                             )}
@@ -224,28 +224,80 @@ const MemoList = () => {
                 </table>
                 {pending && (
                     <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
-                        <div className="bg-white text-[13px] shadow-lg border border-[#666]">
-                            <div className="p-4 flex flex-col gap-y-1">
-                                <span>
+                        <div className="bg-white text-[12px] shadow-xl border border-[#666] w-100">
+                            <div className="p-4 flex flex-col items-center justify-center gap-y-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-12">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+                                </svg>
+                                <span className="text-[16px] font-bold">
                                     {pending.count}건의 메모를 불러왔습니다.
                                 </span>
-                                <span>
-                                    기존 메모를 덮어씁니다.
-                                </span>
                             </div>
-                            <div className="flex justify-end font-bold">
+                            <div className="flex flex-col gap-2 px-6 pb-4">
+                                <button
+                                    onClick={async () => {
+                                        await mergeMemoBackup(pending.data);
+                                        setPending(null);
+                                    }}
+                                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-[#b1c3fd] bg-[rgba(177,195,253,0.15)] px-4 py-3 text-left transition-colors hover:bg-[rgba(177,195,253,0.28)]"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        strokeWidth={1.8}
+                                        stroke="currentColor"
+                                        className="size-7 shrink-0 text-[#2563eb]"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="M8.25 7.5V6A2.25 2.25 0 0 1 10.5 3.75h7.25A2.25 2.25 0 0 1 20 6v7.25a2.25 2.25 0 0 1-2.25 2.25H16.5m-8.25 3H5A2.25 2.25 0 0 1 2.75 16.25V9A2.25 2.25 0 0 1 5 6.75h7.25A2.25 2.25 0 0 1 14.5 9v7.25a2.25 2.25 0 0 1-2.25 2.25H8.25Z"
+                                        />
+                                    </svg>
+                                    <span className="min-w-0">
+                                        <span className="block text-[15px] font-bold text-zinc-900">
+                                            병합해서 가져오기
+                                        </span>
+                                        <span className="mt-0.5 block font-normal leading-5 text-zinc-600">
+                                            기존 메모는 유지하고, 겹치지 않는 메모만 추가합니다.
+                                        </span>
+                                    </span>
+                                </button>
+
                                 <button
                                     onClick={async () => {
                                         await applyMemoBackup(pending.data);
                                         setPending(null);
                                     }}
-                                    className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-110"
+                                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-left transition-colors hover:bg-red-100"
                                 >
-                                    확인
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        strokeWidth={1.8}
+                                        stroke="currentColor"
+                                        className="size-7 shrink-0 text-red-600"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                                        />
+                                    </svg>
+                                    <span className="min-w-0">
+                                        <span className="block text-[15px] font-bold">
+                                            덮어쓰기
+                                        </span>
+                                        <span className="mt-0.5 block font-normal leading-5 text-zinc-600">
+                                            기존 메모를 모두 삭제하고, 가져온 메모로 교체합니다.
+                                        </span>
+                                    </span>
                                 </button>
                                 <button
                                     onClick={() => setPending(null)}
-                                    className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-110"
+                                    className="w-full cursor-pointer rounded-lg border border-zinc-300 bg-white px-4 py-2.5 font-bold text-zinc-700 transition-colors hover:bg-zinc-100"
                                 >
                                     취소
                                 </button>

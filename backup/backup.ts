@@ -98,3 +98,39 @@ function countMemos(data: MemoStorage): number {
     }
     return count;
 }
+
+// 메모 병합하기
+function mergeMemoStorage(base: MemoStorage, incoming: MemoStorage): MemoStorage {
+    const result: MemoStorage = structuredClone(base); // structuredClone는 객체 깊은복사하는 JS 내장함수
+
+    for (const site of Object.keys(incoming) as Site[]) {
+        const boards = incoming[site];
+        if (!boards) continue;
+
+        for (const boardId of Object.keys(boards)) {
+            const byIdentityType = boards[boardId];
+            if (!byIdentityType) continue;
+
+            for (const identityType of Object.keys(byIdentityType) as IdentityType[]) {
+                const entries = byIdentityType[identityType];
+                if (!entries) continue;
+
+                for (const [identity, entry] of Object.entries(entries)) {
+                    result[site] ??= {};
+                    result[site]![boardId] ??= {};
+                    result[site]![boardId]![identityType] ??= {};
+                    result[site]![boardId]![identityType]![identity] ??= entry;
+                }
+            }
+        }
+    }
+
+    return result;
+}
+
+// 현재 저장된 메모와 병합하여 storage 적용
+export async function mergeMemoBackup(incoming: MemoStorage) {
+    const current = await memoStorage.getValue();
+    const merged = mergeMemoStorage(current, incoming);
+    await memoStorage.setValue(merged);
+}

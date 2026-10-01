@@ -41,8 +41,6 @@ export async function addMemo({
     };
 
     await memoStorage.setValue(data);
-
-    console.log(await memoStorage.getValue());
 }
 
 export async function deleteMemo(

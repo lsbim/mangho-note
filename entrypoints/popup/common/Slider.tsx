@@ -17,7 +17,6 @@ const Slider = ({
     onChange,
     disabled = true,
 }: SliderProps) => {
-    console.log('Slider', { value, disabled });
     return (
         <div className="flex w-full items-center gap-x-2">
             <input

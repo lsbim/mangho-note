@@ -29,8 +29,6 @@ const MemoModal = () => {
             setMemoStatus('yellow');
             setGameId('')
 
-            console.log(`site: ${site}, boardId: ${boardId}`)
-
             if (!params.identity || !boardId || !site) {
                 setOpen(true);
                 return;
@@ -65,8 +63,6 @@ const MemoModal = () => {
     const boardCategory = site === 'dcinside' ? '갤러리' : '채널';
 
     const handleModalClose = () => setOpen(false)
-
-    // console.log(identity)
 
     const handleAddMemo = async () => {
 
