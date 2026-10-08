@@ -1,6 +1,6 @@
 import { applyMemoBackup, exportMemoBackup, mergeMemoBackup, parseMemoBackup, type ParsedBackup } from '@/backup/backup';
 import { MEMO_STATUS_OPTIONS, STATUS_ORDER } from '@/highlight/memoHighlight';
-import { deleteMemo, memoStorage } from '@/storage/memoStorage';
+import { ALL_BOARD_ID, deleteMemo, memoStorage } from '@/storage/memoStorage';
 import type { IdentityType, MemoStatus, MemoStorage, Site } from '@/types/memoType';
 
 interface MemoListItem {
@@ -199,8 +199,8 @@ const MemoList = () => {
                                         }}
                                     />
                                     <td className="px-2 py-1">{item.site}</td>
-                                    <td className="px-2 py-1 truncate" title={item.boardId}>{item.boardId}</td>
-                                    <td className="px-2 py-1 truncate">{item.identity}</td>
+                                    <td className="px-2 py-1 truncate" title={item.boardId}>{item.boardId === ALL_BOARD_ID ? '전체' : item.boardId}</td>
+                                    <td className="px-2 py-1 truncate" title={item.identity}>{item.identity}</td>
                                     <td className="px-2 py-1 text-[12px]">{item.gameId}</td>
                                     <td className="px-2 py-1" title={`${memoDate} ${memoTime}`}>
                                         {memoDate}

@@ -56,6 +56,8 @@ export async function deleteMemo(
     await memoStorage.setValue(data);
 }
 
+export const ALL_BOARD_ID = 'all_board';
+
 export function findMemoByIdentity(
     data: MemoStorage,
     site: Site,
@@ -65,6 +67,6 @@ export function findMemoByIdentity(
 ) {
     return (
         data[site]?.[boardId]?.[identityType]?.[identity] ??
-        data[site]?.all_board?.[identityType]?.[identity]
+        data[site]?.[ALL_BOARD_ID]?.[identityType]?.[identity]
     );
 }

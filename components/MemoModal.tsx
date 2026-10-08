@@ -1,6 +1,6 @@
 // components/MemoModal.tsx
-import { addMemo, memoStorage } from '@/storage/memoStorage';
-import type { identityData, IdentityType, MemoStatus } from '@/types/memoType';
+import { addMemo, ALL_BOARD_ID, memoStorage } from '@/storage/memoStorage';
+import type { identityData, IdentityType, MemoEntry, MemoStatus } from '@/types/memoType';
 import { useEffect, useState } from 'react';
 
 let triggerOpen: ((params: identityData) => void) | null = null;
@@ -9,6 +9,8 @@ export function requestOpenMemoModal(params: identityData) {
     triggerOpen?.(params);
 }
 
+type MemoScope = 'board' | 'all';
+
 const MemoModal = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [identity, setIdentity] = useState<string>('');
@@ -16,9 +18,22 @@ const MemoModal = () => {
     const [gameId, setGameId] = useState<string>('');
     const [memoInput, setMemoInput] = useState<string>('');
     const [memoStatus, setMemoStatus] = useState<MemoStatus>("yellow");
+    const [scope, setScope] = useState<MemoScope>('board');
+    const [records, setRecords] = useState<{ board?: MemoEntry; all?: MemoEntry }>({});
 
     const site = getSite();
     const boardId = getBoardId();
+
+    const fillForm = (entry?: MemoEntry) => {
+        setMemoInput(entry?.memo ?? '');
+        setMemoStatus(entry?.status ?? 'yellow');
+        setGameId(entry?.gameId ?? '');
+    };
+
+    const handleScopeChange = (next: MemoScope) => {
+        setScope(next);
+        fillForm(records[next]);
+    };
 
     useEffect(() => {
         triggerOpen = async (params: identityData) => {
@@ -30,25 +45,22 @@ const MemoModal = () => {
             setGameId('')
 
             if (!params.identity || !boardId || !site) {
+                setRecords({});
+                setScope('board');
                 setOpen(true);
                 return;
             }
 
             const data = await memoStorage.getValue();
 
-            const existingMemo = data[site]?.[boardId]?.[params.identityType]?.[params.identity]
-                ?? data[site]?.all_board?.[params.identityType]?.[params.identity];
+            const board = data[site]?.[boardId]?.[params.identityType]?.[params.identity];
+            const all = data[site]?.[ALL_BOARD_ID]?.[params.identityType]?.[params.identity];
 
-            if (existingMemo) {
-                setMemoInput(existingMemo.memo);
-                setMemoStatus(existingMemo.status);
-                setGameId(existingMemo.gameId);
-            } else {
-                setMemoInput('');
-                setMemoStatus('yellow');
-                setGameId('')
-            }
+            setRecords({ board, all });
 
+            const initialScope: MemoScope = !board && all ? 'all' : 'board';
+            setScope(initialScope);
+            fillForm(initialScope === 'all' ? all : board);
             setOpen(true);
         };
 
@@ -86,7 +98,7 @@ const MemoModal = () => {
 
         await addMemo({
             site,
-            boardId,
+            boardId: scope === 'all' ? ALL_BOARD_ID : boardId,
             identityType,
             identity: trimmedIdentity,
             memo: trimmedMemo,
@@ -142,9 +154,18 @@ const MemoModal = () => {
                     </div>
                 </div>
                 <div className="flex flex-col gap-y-1 p-4">
-                    <span className="font-bold">
-                        현재 {boardCategory}
-                    </span>
+                    <div className="flex text-[12px] font-bold">
+                        {([['board', `현재 ${boardCategory}`], ['all', `전체 ${boardCategory}`]] as const).map(([key, label]) => (
+                            <button
+                                key={key}
+                                type="button"
+                                onClick={() => handleScopeChange(key)}
+                                className={`flex-1 py-1 cursor-pointer ${scope === key ? 'bg-[#6c79c2] text-white' : 'bg-[#EEE] hover:brightness-90'}`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
                     <div className="flex gap-x-1 h-8.75">
                         <MemoDropdown
                             value={memoStatus}
@@ -182,13 +203,13 @@ const MemoModal = () => {
                 </div>
                 <div className="absolute bottom-0 left-0 w-full font-bold text-[13px]">
                     <button
-                        className="p-2 w-[50%] bg-[#6c79c2] cursor-pointer hover:brightness-110"
+                        className="p-2 w-[50%] bg-[#6c79c2] text-white cursor-pointer hover:brightness-90"
                         onClick={handleAddMemo}
                     >
                         등록
                     </button>
                     <button
-                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-110"
+                        className="p-2 w-[50%] bg-[#AAA] cursor-pointer hover:brightness-90"
                         onClick={handleModalClose}>
                         닫기
                     </button>
