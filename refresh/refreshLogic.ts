@@ -2,6 +2,7 @@ import type { SiteAdapter } from "@/utils/site";
 
 export interface PostDiff {
     newPosts: HTMLElement[];
+    tailPosts: HTMLElement[]; // 삭제로 밀려 올라온 다음 페이지 게시글
     deletedPostIds: string[];
 }
 
@@ -54,10 +55,19 @@ export function diffPosts(
         return id !== null && !oldIds.has(id);
     });
 
+    const firstKeptIndex = newNormalPosts.findIndex((post) => {
+        const id = adapter.getPostId(post);
+        return id !== null && oldIds.has(id);
+    });
+
+    const isTail = (post: HTMLElement) =>
+        firstKeptIndex !== -1 && newNormalPosts.indexOf(post) > firstKeptIndex;
+
     const deleted = [...oldIds].filter((id) => !newIds.has(id));
 
     return {
         newPosts: added,
+        tailPosts: added.filter(isTail),
         deletedPostIds: deleted,
     };
 }

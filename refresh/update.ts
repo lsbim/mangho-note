@@ -35,8 +35,15 @@ export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
     diff.newPosts.forEach((post) => fragment.appendChild(post));
     parent.insertBefore(fragment, anchor);
 
+    const lastNormalPost = [...remainingPosts]
+        .reverse()
+        .find((post) => !(adapter.isPinned?.(post) ?? false));
+    const tailFragment = document.createDocumentFragment();
+    diff.tailPosts.forEach((post) => tailFragment.appendChild(post));
+    lastNormalPost?.after(tailFragment);
+
     animateNewPosts(diff.newPosts);
-    arcaNewPostTimes(diff.newPosts);
+    arcaNewPostTimes([...diff.newPosts, ...diff.tailPosts]);
 }
 
 // 아카라이브는 작성일이 기본 2000.01.01 형식으로 나와서 가공해야 함
