@@ -69,3 +69,37 @@ function arcaNewPostTimes(posts: HTMLElement[]) {
         }
     });
 }
+
+// 기존 게시물의 조회수, 추천수, 댓글수 갱신
+export function syncPostStats(adapter: SiteAdapter, fetchedPosts: HTMLElement[]) {
+    const fetchedById = new Map<string, HTMLElement>();
+    fetchedPosts.forEach((post) => {
+        const id = adapter.getPostId(post);
+        if (id !== null && !adapter.isPinned(post)) fetchedById.set(id, post);
+    });
+
+    document.querySelectorAll<HTMLElement>(adapter.postSelector).forEach((post) => {
+        if (adapter.isPinned(post)) return;
+
+        const id = adapter.getPostId(post);
+        const fetched = id !== null ? fetchedById.get(id) : undefined;
+        // 목록에 없거나, 방금 새 글로 들어온 노드(받아온 노드 그대로)면 스킵
+        if (!fetched || fetched === post) return;
+
+        const cells = post.querySelectorAll(adapter.statSelector);
+        const fetchedCells = fetched.querySelectorAll(adapter.statSelector);
+
+        // 칸 구성이 다르면(댓글 0 -> 1로 댓글 칸이 새로 생김 등) 행 단위로 교체
+        if (cells.length !== fetchedCells.length) {
+            post.replaceWith(fetched);
+            arcaNewPostTimes([fetched]);
+            return;
+        }
+
+        // 구성이 같으면 텍스트만 변경
+        cells.forEach((cell, index) => {
+            const text = fetchedCells[index]?.textContent ?? '';
+            if (cell.textContent !== text) cell.textContent = text;
+        });
+    });
+}

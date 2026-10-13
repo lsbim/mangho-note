@@ -38,6 +38,9 @@ export function getBoardId(): string {
 export interface SiteAdapter {
     postSelector: string;
     commentSelector: string;
+
+    statSelector: string;
+
     getPostId: (post: HTMLElement) => string | null;
     isPinned: (post: HTMLElement) => boolean
 
@@ -48,6 +51,8 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
     dcinside: {
         postSelector: '.gall_list  .ub-content',
         commentSelector: '.comment_box .ub-content',
+
+        statSelector: '.gall_count, .gall_recommend, .reply_num', // 조회수, 추천수, 댓글수
 
         getPostId: (post) => { // 게시물목록 페이지 ?? 게시물페이지 하단목록 ?? null
             return post.dataset.no ?? post.querySelector('.gall_num')?.textContent?.trim() ?? null;
@@ -80,6 +85,8 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
     arca: {
         postSelector: '.vrow.column',
         commentSelector: '.info-row.clearfix',
+
+        statSelector: '.vcol.col-view, .vcol.col-rate, .comment-count', // 조회수, 추천수, 댓글수
 
         getPostId: (post) => {
             const href = post.getAttribute('href');

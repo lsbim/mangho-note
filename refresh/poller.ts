@@ -2,7 +2,7 @@ import { getSettings, watchSettings } from '@/cache/settingCache';
 import type { Site } from '@/types/memoType';
 import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
 import { diffPosts, loadPosts } from './refreshLogic';
-import { updatePostList } from './update';
+import { syncPostStats, updatePostList } from './update';
 
 function createRefreshPoller(site: Site) {
     const adapter: SiteAdapter = SITE_ADAPTERS[site];
@@ -52,6 +52,7 @@ function createRefreshPoller(site: Site) {
             const result = diffPosts(currentPosts, newPosts, adapter);
 
             updatePostList(adapter, result);
+            syncPostStats(adapter, newPosts);
 
             currentPosts = newPosts;
         } catch (error) {
