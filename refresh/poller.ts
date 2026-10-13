@@ -1,12 +1,12 @@
 import { getSettings, watchSettings } from '@/cache/settingCache';
+import { MIN_REFRESH_INTERVAL } from '@/storage/settingStorage';
 import type { Site } from '@/types/memoType';
 import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
+import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 import { diffPosts, loadPosts } from './refreshLogic';
 import { syncPostStats, updatePostList } from './update';
-import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 
 const MAX_BACKOFF_INTERVAL = 60_000; // 통신에 연달아 실패할 때 주기를 늘리는 상한
-const MIN_REFRESH_INTERVAL = 2_000; // 새로고침 주기 최소값
 
 function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
     const adapter: SiteAdapter = SITE_ADAPTERS[site];

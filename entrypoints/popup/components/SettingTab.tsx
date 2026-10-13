@@ -1,5 +1,5 @@
 
-import { settingsStorage, type Settings } from '@/storage/settingStorage';
+import { MIN_REFRESH_INTERVAL, settingsStorage, type Settings } from '@/storage/settingStorage';
 import { useEffect, useState } from 'react';
 import Slider from '../common/Slider';
 import ToggleSwitch from '../common/ToggleSwitch';
@@ -119,7 +119,7 @@ const SettingsTab = () => {
                     <div className="w-[40%]">
                         <Slider
                             value={settings.refreshInterval}
-                            min={2000}
+                            min={MIN_REFRESH_INTERVAL}
                             max={15000}
                             step={100}
                             typeText="ms"

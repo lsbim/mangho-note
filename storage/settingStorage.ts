@@ -1,6 +1,8 @@
 import { storage } from '#imports';
 import type { Site } from '@/types/memoType';
 
+export const MIN_REFRESH_INTERVAL = 2_000; // 새로고침 주기 최소값
+
 export interface Settings {
     highlightEnabled: boolean;
     tooltipEnabled: boolean;
