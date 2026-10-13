@@ -21,7 +21,7 @@ export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
     });
 
     // 신규 게시물 없으면 종료
-    if (diff.newPosts.length === 0) return;
+    if (diff.newPosts.length === 0 && diff.tailPosts.length === 0) return;
 
 
     // 공지, 광고를 제외한 일반 게시물 찾기

@@ -76,7 +76,7 @@ export function diffPosts(
     const deleted = [...oldIds].filter((id) => !newIds.has(id));
 
     return {
-        newPosts: added,
+        newPosts: added.filter((post) => !isTail(post)),
         tailPosts: added.filter(isTail),
         deletedPostIds: deleted,
     };
