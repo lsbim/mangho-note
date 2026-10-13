@@ -8,18 +8,28 @@ export interface PostDiff {
 
 // 현재 페이지를 다시 요청해서 최신 HTML을 Document로 반환
 export async function loadPosts(signal?: AbortSignal): Promise<Document> {
-    const response = await fetch(location.href, {
-        cache: 'no-store',
-        signal,
-    });
+    const timeout = new AbortController();
+    const timer = window.setTimeout(
+        () => timeout.abort(new DOMException('요청 시간 초과', 'TimeoutError')),
+        15_000,
+    );
 
-    if (!response.ok) {
-        throw new Error(`[망호메모]게시물 목록 요청 실패: ${response.status}`);
+    try {
+        const response = await fetch(location.href, {
+            cache: 'no-store',
+            signal: signal ? AbortSignal.any([signal, timeout.signal]) : timeout.signal,
+        });
+
+        if (!response.ok) {
+            throw new Error(`[망호메모]게시물 목록 요청 실패: ${response.status}`);
+        }
+
+        const html = await response.text();
+
+        return new DOMParser().parseFromString(html, 'text/html');
+    } finally {
+        window.clearTimeout(timer);
     }
-
-    const html = await response.text();
-
-    return new DOMParser().parseFromString(html, 'text/html');
 }
 
 // 기존 목록과 새 목록을 비교하여 신규/삭제 게시물 가려내기
