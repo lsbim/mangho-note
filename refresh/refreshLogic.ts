@@ -84,8 +84,10 @@ export function diffPosts(
 
 // 새로 등장한 게시물에 순차 등장 애니메이션 적용
 export function animateNewPosts(posts: HTMLElement[]) {
+    const step = Math.min(50, 500 / Math.max(posts.length - 1, 1));
+
     posts.forEach((post, index) => {
         post.classList.add('mangho-new-post');
-        post.style.animationDelay = `${Math.min(index, 10) * 50}ms`;
+        post.style.animationDelay = `${index * step}ms`;
     });
 }
