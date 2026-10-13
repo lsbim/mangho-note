@@ -4,6 +4,8 @@ import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
 import { diffPosts, loadPosts } from './refreshLogic';
 import { syncPostStats, updatePostList } from './update';
 
+const MAX_BACKOFF_INTERVAL = 60_000; // 통신에 연달아 실패할 때 주기를 늘리는 상한
+
 function createRefreshPoller(site: Site) {
     const adapter: SiteAdapter = SITE_ADAPTERS[site];
 
@@ -14,6 +16,7 @@ function createRefreshPoller(site: Site) {
     let stopSettingsWatch: (() => void) | null = null;
     let previousEnabled = false;
     let previousInterval = 0;
+    let failures = 0;
 
     function scheduleNext() {
         if (timer !== null) {
@@ -21,18 +24,23 @@ function createRefreshPoller(site: Site) {
             timer = null;
         }
 
+        if (document.hidden) return; // 숨은 탭 기능 미적용
+
         const settings = getSettings();
 
         if (!settings.siteRefreshEnabled[site]) return;
 
         const randomDelay = Math.floor(Math.random() * 1300) + 200; // 200~1500ms 랜덤 딜레이
 
-        const delay = settings.refreshInterval + randomDelay;
+        const interval = Math.min(
+            settings.refreshInterval * 2 ** failures,
+            Math.max(settings.refreshInterval, MAX_BACKOFF_INTERVAL),
+        );
 
         timer = window.setTimeout(() => {
             timer = null;
             refresh();
-        }, delay);
+        }, interval + randomDelay);
     }
 
     async function refresh() {
@@ -49,21 +57,33 @@ function createRefreshPoller(site: Site) {
                 newDocument.querySelectorAll<HTMLElement>(adapter.postSelector),
             );
 
+            if (newPosts.every((post) => adapter.isPinned(post))) {
+                throw new Error('[망호메모] 갱신된 목록에 게시물이 없습니다.');
+            }
+
             const result = diffPosts(currentPosts, newPosts, adapter);
 
             updatePostList(adapter, result);
             syncPostStats(adapter, newPosts);
 
             currentPosts = newPosts;
+            failures = 0;
         } catch (error) {
             if ((error as Error).name !== 'AbortError') {
-                console.error('[망호메모] 새로고침 실패', error);
+                failures++;
+                console.error('[망호메모] 새로고침에 실패했습니다.', error);
             }
         } finally {
             refreshing = false;
             abortController = null;
             if (!controller.signal.aborted) scheduleNext();
         }
+    }
+
+    // 실패로 주기가 늘어난 동안은 바로 갱신하지 않음 (탭을 오갈 때마다 요청하면 백오프가 소용x)
+    function onVisibilityChange() {
+        if (!document.hidden && failures === 0 && getSettings().siteRefreshEnabled[site]) refresh();
+        else scheduleNext();
     }
 
     async function start() {
@@ -85,6 +105,7 @@ function createRefreshPoller(site: Site) {
         previousEnabled = getSettings().siteRefreshEnabled[site];
         previousInterval = getSettings().refreshInterval;
         scheduleNext();
+        document.addEventListener('visibilitychange', onVisibilityChange);
     }
 
     function stop() {
@@ -98,6 +119,7 @@ function createRefreshPoller(site: Site) {
 
         stopSettingsWatch?.();
         stopSettingsWatch = null;
+        document.removeEventListener('visibilitychange', onVisibilityChange);
     }
 
     return { start, stop };
