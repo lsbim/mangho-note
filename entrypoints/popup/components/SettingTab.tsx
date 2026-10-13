@@ -119,7 +119,7 @@ const SettingsTab = () => {
                     <div className="w-[40%]">
                         <Slider
                             value={settings.refreshInterval}
-                            min={1500}
+                            min={2000}
                             max={15000}
                             step={100}
                             typeText="ms"

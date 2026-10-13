@@ -6,6 +6,7 @@ import { syncPostStats, updatePostList } from './update';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 
 const MAX_BACKOFF_INTERVAL = 60_000; // 통신에 연달아 실패할 때 주기를 늘리는 상한
+const MIN_REFRESH_INTERVAL = 2_000; // 새로고침 주기 최소값
 
 function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
     const adapter: SiteAdapter = SITE_ADAPTERS[site];
@@ -33,9 +34,11 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
 
         const randomDelay = Math.floor(Math.random() * 1300) + 200; // 200~1500ms 랜덤 딜레이
 
+        const delay = Math.max(settings.refreshInterval, MIN_REFRESH_INTERVAL)
+
         const interval = Math.min(
-            settings.refreshInterval * 2 ** failures,
-            Math.max(settings.refreshInterval, MAX_BACKOFF_INTERVAL),
+            delay * 2 ** failures,
+            Math.max(delay, MAX_BACKOFF_INTERVAL),
         );
 
         timer = ctx.setTimeout(() => {
