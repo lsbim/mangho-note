@@ -152,7 +152,10 @@ function injectRefreshAnimationStyle() {
     to { transform: translateY(0); opacity: 1; }
 }
 .mangho-new-post {
-    animation: mangho-top-in 0.36s ease-out;
+    animation: mangho-top-in 0.36s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .mangho-new-post { animation: none; }
 }
 `;
     document.head.appendChild(style);

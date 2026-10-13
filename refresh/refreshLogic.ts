@@ -86,6 +86,6 @@ export function diffPosts(
 export function animateNewPosts(posts: HTMLElement[]) {
     posts.forEach((post, index) => {
         post.classList.add('mangho-new-post');
-        post.style.animationDelay = `${index * 50}ms`;
+        post.style.animationDelay = `${Math.min(index, 10) * 50}ms`;
     });
 }
