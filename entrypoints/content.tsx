@@ -21,7 +21,9 @@ export default defineContentScript({
     initMemoHighlight();
     initLongPressGameId();
     initUserMenu();
-    initRefresh();
+    
+    const stopRefresh = initRefresh(ctx);
+    if (stopRefresh) ctx.onInvalidated(stopRefresh);
 
     const ui = await createShadowRootUi(ctx, {
       name: 'mangho-note',

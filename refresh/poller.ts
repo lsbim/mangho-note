@@ -3,10 +3,11 @@ import type { Site } from '@/types/memoType';
 import { getSite, SITE_ADAPTERS, type SiteAdapter } from '@/utils/site';
 import { diffPosts, loadPosts } from './refreshLogic';
 import { syncPostStats, updatePostList } from './update';
+import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 
 const MAX_BACKOFF_INTERVAL = 60_000; // 통신에 연달아 실패할 때 주기를 늘리는 상한
 
-function createRefreshPoller(site: Site) {
+function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
     const adapter: SiteAdapter = SITE_ADAPTERS[site];
 
     let timer: number | null = null;
@@ -37,7 +38,7 @@ function createRefreshPoller(site: Site) {
             Math.max(settings.refreshInterval, MAX_BACKOFF_INTERVAL),
         );
 
-        timer = window.setTimeout(() => {
+        timer = ctx.setTimeout(() => {
             timer = null;
             refresh();
         }, interval + randomDelay);
@@ -125,11 +126,11 @@ function createRefreshPoller(site: Site) {
     return { start, stop };
 }
 
-export function initRefresh() {
+export function initRefresh(ctx: ContentScriptContext) {
     const site = getSite();
     if (!site) return;
 
-    const poller = createRefreshPoller(site);
+    const poller = createRefreshPoller(site, ctx);
     poller.start();
 
     return () => {
