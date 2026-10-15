@@ -55,10 +55,13 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         statSelector: '.gall_count, .gall_recommend, .reply_num', // 조회수, 추천수, 댓글수
 
         getPostId: (post) => { // 게시물목록 페이지 ?? 게시물페이지 하단목록 ?? null
+            if (post.querySelector('.crt_icon')) return new URLSearchParams(location.search).get('no'); // 현재 보고 있는 게시물은 번호 칸이 아이콘이라 주소의 no 사용
             return post.dataset.no ?? post.querySelector('.gall_num')?.textContent?.trim() ?? null;
         },
 
         isPinned: (post) => {
+            if (post.querySelector('.crt_icon')) return false;
+            
             const numEl = post.querySelector('.gall_num');
             // 공지글인가?
             const isNoticeType =
