@@ -7,6 +7,7 @@ import Toast from "@/components/Toast";
 import { initUserMenu } from "@/utils/userMenu";
 import { initRefresh } from "@/refresh/poller";
 import { loadSettingsCache } from "@/cache/settingCache";
+import { initAutoCopyCode } from "@/utils/autoCopyCode";
 
 export default defineContentScript({
   matches: [
@@ -16,12 +17,12 @@ export default defineContentScript({
   cssInjectionMode: 'ui',
   async main(ctx) {
     await loadSettingsCache();
-    
+
     initUserDataList();
     initMemoHighlight();
     initLongPressGameId();
     initUserMenu();
-    
+
     const stopRefresh = initRefresh(ctx);
     if (stopRefresh) ctx.onInvalidated(stopRefresh);
 
@@ -46,5 +47,8 @@ export default defineContentScript({
     });
 
     ui.mount();
+
+    const stopAutoCopy = await initAutoCopyCode();
+    if (stopAutoCopy) ctx.onInvalidated(stopAutoCopy);
   },
 });

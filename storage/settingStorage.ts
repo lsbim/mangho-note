@@ -10,6 +10,7 @@ export interface Settings {
     siteRefreshEnabled: Record<Site, boolean>;
     onlyManghoCategory: boolean;
     highlightOpacity: number; // 단위: %
+    autoCopyCodeEnabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
     siteRefreshEnabled: { dcinside: false, arca: false },
     onlyManghoCategory: false,
     highlightOpacity: 16,
+    autoCopyCodeEnabled: false,
 };
 
 export const settingsStorage = storage.defineItem<Settings>(

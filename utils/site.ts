@@ -39,6 +39,7 @@ export interface SiteAdapter {
     postSelector: string;
     commentSelector: string;
 
+    titleSelector: string;
     statSelector: string;
 
     getPostId: (post: HTMLElement) => string | null;
@@ -52,6 +53,7 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         postSelector: '.gall_list  .ub-content',
         commentSelector: '.comment_box .ub-content',
 
+        titleSelector: '.gall_tit > a:not(.reply_numbox)',
         statSelector: '.gall_count, .gall_recommend, .reply_num', // 조회수, 추천수, 댓글수
 
         getPostId: (post) => { // 게시물목록 페이지 ?? 게시물페이지 하단목록 ?? null
@@ -61,7 +63,7 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
 
         isPinned: (post) => {
             if (post.querySelector('.crt_icon')) return false;
-            
+
             const numEl = post.querySelector('.gall_num');
             // 공지글인가?
             const isNoticeType =
@@ -89,6 +91,7 @@ export const SITE_ADAPTERS: Record<Site, SiteAdapter> = {
         postSelector: '.vrow.column',
         commentSelector: '.info-row.clearfix',
 
+        titleSelector: '.vcol.col-title .title',
         statSelector: '.vcol.col-view, .vcol.col-rate, .comment-count', // 조회수, 추천수, 댓글수
 
         getPostId: (post) => {
