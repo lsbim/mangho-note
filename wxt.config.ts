@@ -15,4 +15,10 @@ export default defineConfig({
     name: '망호 노트',
     description: '쾌적한 망호 탑승 도우미',
   },
+  outDirTemplate: "MANGHO-NOTE{{modeSuffix}}",
+  // npx wxt zip
+  zip: {
+    name: "MANGHO-NOTE",
+    artifactTemplate: "{{name}}.zip",
+  },
 });
