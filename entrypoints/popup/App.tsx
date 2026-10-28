@@ -20,7 +20,7 @@ function App() {
             src={iconUrl}
           />
           <span className="font-bold text-[18px]">
-            망호 메모
+            망호 노트
           </span>
         </div>
         <div className="text-zinc-500 font-bold text-[16px] gap-x-4 flex">

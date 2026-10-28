@@ -33,7 +33,7 @@ export function initUserMenu() {
                 ...(anchor?.href
                     ? [{ label: '프로필 이동', onClick: () => { window.location.href = anchor.href; } }]
                     : []),
-                { label: '망호 메모', onClick: () => requestOpenMemoModal(identityData) },
+                { label: '망호 노트', onClick: () => requestOpenMemoModal(identityData) },
             ],
         });
 

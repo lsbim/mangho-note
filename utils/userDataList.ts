@@ -11,12 +11,12 @@ export function initUserDataList() {
         if (!menu) return;
         if (menu.querySelector('.mangho-note')) return;
 
-        // 망호 메모 버튼 추가
+        // 망호 노트 버튼 추가
         const li = document.createElement('li');
         li.classList.add('bg_grey', 'mangho-note');
 
         const a = document.createElement('a');
-        a.textContent = '망호 메모';
+        a.textContent = '망호 노트';
 
         const icon = document.createElement('em');
         icon.className = 'sp_img icon_go';
