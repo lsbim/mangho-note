@@ -62,7 +62,7 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
             );
 
             if (newPosts.every((post) => adapter.isPinned(post))) {
-                throw new Error('[망호메모] 갱신된 목록에 게시물이 없습니다.');
+                throw new Error('갱신된 목록에 게시물이 없습니다.');
             }
 
             const result = diffPosts(currentPosts, newPosts, adapter);
@@ -75,7 +75,7 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
         } catch (error) {
             if ((error as Error).name !== 'AbortError') {
                 failures++;
-                console.error('[망호메모] 새로고침에 실패했습니다.', error);
+                console.error('[망호노트] 새로고침에 실패했습니다.', error);
             }
         } finally {
             refreshing = false;
@@ -129,9 +129,21 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
     return { start, stop };
 }
 
+const DC_BOARD_PAGE = /\/board\/(view|lists)/;
+const ARCA_WRITE_EDIT_PAGE = /\/(write|edit)/;
+
 export function initRefresh(ctx: ContentScriptContext) {
     const site = getSite();
     if (!site) return;
+
+    // poller 시작 전 게시글 작성/수정 페이지 등 새로고침할 일 없는 페이지 감지하여 제외
+    const pathname = location.pathname;
+
+    const isRefreshPage = site === 'dcinside'
+        ? DC_BOARD_PAGE.test(pathname)
+        : !ARCA_WRITE_EDIT_PAGE.test(pathname);
+
+    if (!isRefreshPage) return;
 
     const poller = createRefreshPoller(site, ctx);
     poller.start();
