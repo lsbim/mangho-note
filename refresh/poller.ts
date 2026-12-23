@@ -67,7 +67,7 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
 
             const result = diffPosts(currentPosts, newPosts, adapter);
 
-            updatePostList(adapter, result);
+            updatePostList(adapter, result, newPosts);
             syncPostStats(adapter, newPosts);
 
             currentPosts = newPosts;

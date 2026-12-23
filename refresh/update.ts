@@ -3,7 +3,7 @@ import type { PostDiff } from './refreshLogic';
 import { animateNewPosts } from './refreshLogic';
 
 
-export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
+export function updatePostList(adapter: SiteAdapter, diff: PostDiff, fetchedPosts: HTMLElement[]) {
     const currentPosts = Array.from(
         document.querySelectorAll<HTMLElement>(adapter.postSelector),
     );
@@ -11,36 +11,34 @@ export function updatePostList(adapter: SiteAdapter, diff: PostDiff) {
     const parent = currentPosts[0]?.parentElement;
     if (!parent) return;
 
-    // 삭제된 게시물 제거 + 남은 목록도 구하기
-    const deletedSet = new Set(diff.deletedPostIds);
-    const remainingPosts = currentPosts.filter((post) => {
+    // 공지, 광고, 열제목은 건드리지 않고 일반 게시물만 응답과 똑같이 맞춤
+    const domPosts = currentPosts.filter((post) => !adapter.isPinned(post));
+    const domById = new Map(domPosts.map((post) => [adapter.getPostId(post), post]));
+
+    // 응답 순서대로 나열하되, 이미 있는 행은 그대로 재사용
+    const rowById = new Map<string, HTMLElement>();
+    fetchedPosts.forEach((post) => {
         const id = adapter.getPostId(post);
-        const isDeleted = id !== null && deletedSet.has(id);
-        if (isDeleted) post.remove();
-        return !isDeleted;
+        if (id === null || adapter.isPinned(post) || rowById.has(id)) return;
+        rowById.set(id, domById.get(id) ?? post);
     });
+    const rows = [...rowById.values()];
 
-    // 신규 게시물 없으면 종료
-    if (diff.newPosts.length === 0 && diff.tailPosts.length === 0) return;
+    // 목록 바로 뒤의 요소 (보통 null)
+    let anchor: Element | null = domPosts[domPosts.length - 1]?.nextElementSibling ?? null;
 
+    // 응답에 없는 행 제거
+    const keep = new Set(rows);
+    domPosts.filter((post) => !keep.has(post)).forEach((post) => post.remove());
 
-    // 공지, 광고를 제외한 일반 게시물 찾기
-    const firstNormalPost = remainingPosts.find((post) => !(adapter.isPinned?.(post) ?? false));
-    const lastPinned = firstNormalPost
-        ? null
-        : [...remainingPosts].reverse().find((post) => adapter.isPinned?.(post) ?? false);
-    const anchor = firstNormalPost ?? lastPinned?.nextElementSibling ?? null;
-
-    const fragment = document.createDocumentFragment();
-    diff.newPosts.forEach((post) => fragment.appendChild(post));
-    parent.insertBefore(fragment, anchor);
-
-    const lastNormalPost = [...remainingPosts]
-        .reverse()
-        .find((post) => !(adapter.isPinned?.(post) ?? false));
-    const tailFragment = document.createDocumentFragment();
-    diff.tailPosts.forEach((post) => tailFragment.appendChild(post));
-    lastNormalPost?.after(tailFragment);
+    // 뒤에서부터 배치, 이미 제자리인 행은 옮기지 않음
+    for (let i = rows.length - 1; i >= 0; i--) {
+        const row = rows[i]!;
+        if (row.parentElement !== parent || row.nextElementSibling !== anchor) {
+            parent.insertBefore(row, anchor);
+        }
+        anchor = row;
+    }
 
     animateNewPosts(diff.newPosts);
     arcaNewPostTimes([...diff.newPosts, ...diff.tailPosts]);
