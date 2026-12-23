@@ -10,7 +10,7 @@ export async function exportMemoBackup() {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mangho-memo-backup-${new Date().toISOString().slice(0, 10)}.json`; // 2026-09-23 형식
+    a.download = `mangho-note-backup-${new Date().toISOString().slice(0, 10)}.json`; // 2026-09-23 형식
     a.click();
 
     URL.revokeObjectURL(url);

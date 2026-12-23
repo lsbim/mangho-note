@@ -20,7 +20,7 @@ const MemoTooltip = () => {
         function handleMouseOver(e: MouseEvent) {
             if (!getSettings().tooltipEnabled) return;
 
-            const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-memo]');
+            const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-note]');
             if (!target) return;
 
             const text = target.dataset.manghoMemoText;
@@ -38,7 +38,7 @@ const MemoTooltip = () => {
         }
 
         function handleMouseOut(e: MouseEvent) {
-            const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-memo]');
+            const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-note]');
             if (!target) return;
 
             const related = e.relatedTarget as HTMLElement | null;
