@@ -75,7 +75,6 @@ function createRefreshPoller(site: Site, ctx: ContentScriptContext) {
         } catch (error) {
             if ((error as Error).name !== 'AbortError') {
                 failures++;
-                console.error('[망호노트] 새로고침에 실패했습니다.', error);
             }
         } finally {
             refreshing = false;
