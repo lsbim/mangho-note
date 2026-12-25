@@ -67,8 +67,8 @@ function applyMemoToPost(
     post.style.backgroundColor = highlightEnabled
         ? MEMO_STATUS_OPTIONS[memo.status].color + toHexAlpha(percent)
         : "";
-    post.dataset.manghoMemo = "true";
-    post.dataset.manghoMemoText = memo.gameId
+    post.dataset.manghoNote = "true";
+    post.dataset.manghoNoteText = memo.gameId
         ? `${memo.gameId}\n${memo.memo}`
         : memo.memo;
 }
@@ -98,8 +98,8 @@ export async function initMemoHighlight() {
 }
 
 function clearHighlight(post: HTMLElement) {
-    if (!post.dataset.manghoMemo) return;
+    if (!post.dataset.manghoNote) return;
     post.style.backgroundColor = "";
-    delete post.dataset.manghoMemo;
-    delete post.dataset.manghoMemoText;
+    delete post.dataset.manghoNote;
+    delete post.dataset.manghoNoteText;
 }

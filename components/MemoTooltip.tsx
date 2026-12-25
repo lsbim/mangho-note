@@ -23,7 +23,7 @@ const MemoTooltip = () => {
             const target = (e.target as HTMLElement)?.closest<HTMLElement>('[data-mangho-note]');
             if (!target) return;
 
-            const text = target.dataset.manghoMemoText;
+            const text = target.dataset.manghoNoteText;
             if (!text) return;
 
             const rect = target.getBoundingClientRect();
